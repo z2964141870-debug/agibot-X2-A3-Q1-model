@@ -1,5 +1,9 @@
 # 候选研究想法
 
+## 2026-12-03 H004 与重定向/失败恢复相关工作
+
+[WASD](https://arxiv.org/abs/2612.02446)补充世界模型失败恢复；[ReDexT](https://arxiv.org/abs/2612.02194)补充执行状态条件的重定向残差；[ReEnact](https://arxiv.org/abs/2612.01632)补充物理可执行示范；[Supervise-Intervene-Improve](https://arxiv.org/abs/2612.02316)补充人工纠正记录。均不新增假设，不把这些跨领域方法称为原创。
+
 ## 2026-11-27 H004 相关工作补充
 
 [Effect-Driven Skill Abstractions](https://arxiv.org/abs/2611.33229)从“动作片段导致什么状态变化”来量化技能，可作为 H004 潜在动作空间的相关对照；不新增假设。DexEngine 与 WorldReforge 分别补充物理可执行重定向和失败接触世界模型的相关工作，深度传感失效研究补充头环/FGP故障表。本期不把技能量化、故障注入或失败数据本身称为原创。

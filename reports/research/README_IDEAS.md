@@ -1,5 +1,9 @@
 # 候选研究想法
 
+## 2026-12-04 H004 相关工作补充
+
+[SomaWAM](https://arxiv.org/abs/2612.04358)、[AnyH](https://arxiv.org/abs/2612.04360)、[UA-WAM](https://arxiv.org/abs/2612.03374)、[Safe Recovery](https://arxiv.org/abs/2612.03426)分别补充身体接触建模、动作块时效、跨手型表示和不确定性恢复背景。本期不新增假设。
+
 ## 2026-12-03 H004 与重定向/失败恢复相关工作
 
 [WASD](https://arxiv.org/abs/2612.02446)补充世界模型失败恢复；[ReDexT](https://arxiv.org/abs/2612.02194)补充执行状态条件的重定向残差；[ReEnact](https://arxiv.org/abs/2612.01632)补充物理可执行示范；[Supervise-Intervene-Improve](https://arxiv.org/abs/2612.02316)补充人工纠正记录。均不新增假设，不把这些跨领域方法称为原创。

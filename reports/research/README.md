@@ -1,5 +1,7 @@
 # 具身智能研究简报索引
 
+最近检查：**2026-12-05**，[三项文献简报](2026-12-05/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-05.md)。REMA、Thor2、DexTacHIL-RL进入筛选；H004保持。
+
 最近检查：**2026-12-04**，[四项文献简报](2026-12-04/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-04.md)。SomaWAM、AnyH、UA-WAM、Safe Recovery进入筛选；H004保持。
 
 最近检查：**2026-12-03**，[四项文献简报](2026-12-03/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-03.md)。WASD、ReDexT、ReEnact、Supervise-Intervene-Improve进入筛选；H004保持。

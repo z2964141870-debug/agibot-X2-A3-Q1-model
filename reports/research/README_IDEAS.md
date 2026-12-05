@@ -1,5 +1,9 @@
 # 候选研究想法
 
+## 2026-12-05 H004 相关工作补充
+
+[REMA](https://arxiv.org/abs/2612.05844)提供近成功/远离成功轨迹的信用分配对照；[Thor2](https://arxiv.org/abs/2612.05666)补充同步力-动作训练；[DexTacHIL-RL](https://arxiv.org/abs/2612.05756)补充手部触觉与人机共同进度接口。三者都不新增假设或原创性主张。
+
 ## 2026-12-04 H004 相关工作补充
 
 [SomaWAM](https://arxiv.org/abs/2612.04358)、[AnyH](https://arxiv.org/abs/2612.04360)、[UA-WAM](https://arxiv.org/abs/2612.03374)、[Safe Recovery](https://arxiv.org/abs/2612.03426)分别补充身体接触建模、动作块时效、跨手型表示和不确定性恢复背景。本期不新增假设。

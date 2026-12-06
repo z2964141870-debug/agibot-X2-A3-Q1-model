@@ -1,3 +1,5 @@
+2026-12-06研究：[四项文献简报](research/2026-12-06/README.md)／[检查](README_RESEARCH_CHECK_2026-12-06.md)。今日首次筛到12/3提交的四篇相关论文；H004保持，不改变Q1训练主线。huanyu当前状态未核，见[检查记录](README_RESEARCH_CHECK_2026-12-06.md)。
+
 2026-12-05研究：[三项文献简报](research/2026-12-05/README.md)／[检查](README_RESEARCH_CHECK_2026-12-05.md)。REMA、Thor2、DexTacHIL-RL进入筛选；H004保持，不改变 Q1 训练主线。[发布收据](../data/manifests/research_watch_sync_2026-12-05.json)，服务器镜像待。
 
 2026-11-27研究：[四项文献简报](research/2026-11-27/README.md)／[检查](README_RESEARCH_CHECK_20261127.md)。新增 Effect-Driven Skills、深度传感失效、DexEngine、WorldReforge；H004 保持，不改变 Q1 训练主线。[发布收据](../data/manifests/research_watch_sync_20261127.json)，服务器镜像待。

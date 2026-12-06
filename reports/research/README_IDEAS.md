@@ -1,5 +1,9 @@
 # 候选研究想法
 
+## 2026-12-06 H004 相关工作补充
+
+[StyleWarp](https://arxiv.org/abs/2612.06111)补充相位对齐参考与步态跟踪，[RoboMo](https://arxiv.org/abs/2612.06159)补充可微动力学反馈修正生成动作，[EvEgoIMU](https://arxiv.org/abs/2612.06320)补充事件相机与 IMU 的遮挡鲁棒人体估计，[Compensating for Time Delay in Risk-Sensitive Teleoperation](https://arxiv.org/abs/2612.06236)补充风险敏感的延迟共享控制。均为 12 月 3 日提交、今日首次筛到的相关工作；不新增假设，不据此改变训练主线或主张原创。
+
 ## 2026-12-05 H004 相关工作补充
 
 [REMA](https://arxiv.org/abs/2612.05844)提供近成功/远离成功轨迹的信用分配对照；[Thor2](https://arxiv.org/abs/2612.05666)补充同步力-动作训练；[DexTacHIL-RL](https://arxiv.org/abs/2612.05756)补充手部触觉与人机共同进度接口。三者都不新增假设或原创性主张。

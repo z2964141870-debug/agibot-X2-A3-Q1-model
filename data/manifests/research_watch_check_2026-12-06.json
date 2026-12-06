@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "automation_id": "yuanqi",
+  "date": "2026-12-06",
+  "triggered_at_utc": "2026-12-06T01:03:42.247Z",
+  "checked_at_utc": "2026-12-06T01:36:30Z",
+  "previous_successful_source_check_at": "2026-12-05T01:52:13+00:00",
+  "notification_decision": "NOTIFY",
+  "brief": "reports/research/2026-12-06/README.md",
+  "brief_items": 4,
+  "source_counts": {
+    "first_discovered_sources": 4,
+    "new_dedup_entries": 4,
+    "latest_api_submissions_after_2026_12_03": 0,
+    "repo_release_lists_checked": false
+  },
+  "arxiv_api_snapshots": [
+    {
+      "category": "cs.RO",
+      "snapshot_updated_at": "2026-12-06T00:54:28Z",
+      "latest_returned_submission_at": "2026-12-03T18:59:47Z",
+      "results_returned": 100
+    },
+    {
+      "category": "cs.LG",
+      "snapshot_updated_at": "2026-12-06T00:53:54Z",
+      "latest_returned_submission_at": "2026-12-03T18:59:55Z",
+      "results_returned": 100
+    },
+    {
+      "category": "cs.CV",
+      "snapshot_updated_at": "2026-12-06T00:53:43Z",
+      "latest_returned_submission_at": "2026-12-03T18:59:57Z",
+      "results_returned": 100
+    }
+  ],
+  "date_range_query": {
+    "range_utc": "2026-12-04T00:00–2026-12-06T23:59",
+    "total_results": 0,
+    "interpretation": "No entries surfaced in this bounded API query; does not establish absence of delayed or uncategorized releases."
+  },
+  "sources": [
+    {"url": "https://arxiv.org/abs/2612.06111", "status": "original_abstract_static_checked"},
+    {"url": "https://arxiv.org/abs/2612.06159", "status": "original_abstract_static_checked"},
+    {"url": "https://arxiv.org/abs/2612.06320", "status": "original_abstract_and_author_page_static_checked"},
+    {"url": "https://arxiv.org/abs/2612.06236", "status": "original_abstract_static_checked"},
+    {"url": "https://Robo-Mo.github.io/", "status": "author_project_page_http_200_static_checked"},
+    {"url": "https://wataru823.github.io/EvEgoIMU/", "status": "author_project_page_http_200_static_checked"}
+  ],
+  "coverage_limitations": "ArXiv cs.RO/cs.LG/cs.CV API snapshots and selected author pages only. The latest returned submissions are dated Dec 3 despite Dec 6 snapshot updates; Dec 4–6 date query returned zero. No claim of complete cross-domain, release, code or repository coverage.",
+  "engineering": {
+    "q1_local_head": "e09712645788f8fc02266a2cb0924ef430e09b96",
+    "q1_remote_branch_head": "e09712645788f8fc02266a2cb0924ef430e09b96",
+    "latest_relevant_engineering_commit": "f871b80ce7538967789c1e12b3f226e2b11590ab",
+    "latest_engineering_record": "reports/DEPLOY_HANDOFF_Q1_FGP_POLICY_TRAINING_V1_20261122.md",
+    "project_host": "huanyu",
+    "project_host_read_only_ssh": "TIMEOUT",
+    "project_host_git_and_training_status": "NOT_VERIFIED"
+  },
+  "source_records": [
+    {
+      "id": "arxiv:2612.06111",
+      "version": "v1",
+      "title": "StyleWarp: Phase-Aligned Gait Models for Stylized, Velocity-Controllable Robot Locomotion",
+      "url": "https://arxiv.org/abs/2612.06111",
+      "first_submitted_at": "2026-12-03T17:25:39Z",
+      "change_kind": "FIRST_DISCOVERY_OF_RECENT_V1",
+      "verification_level": "ORIGINAL_ABSTRACT_STATIC_ONLY",
+      "code_status": "NOT_VERIFIED",
+      "recommendation": "AFTER_BASELINE_FOR_PHASE_AND_REFERENCE_DIAGNOSTICS",
+      "notes": "Phase-warped sparse gait clips generate velocity-conditioned references; an RL tracker follows them. Relevant to Q1 phase lag, but Q1/FGP compatibility is untested and the paper focuses stylized locomotion.",
+      "dedup_key": "arxiv:2612.06111@v1",
+      "first_seen_on": "2026-12-06",
+      "feed_announced_on": "2026-12-03",
+      "last_fetched_at": "2026-12-06T01:36:30Z",
+      "reported_in": "reports/research/2026-12-06/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-06.json",
+      "asset_status": "CODE_MODEL_DATA_NOT_VERIFIED",
+      "source_executed": false,
+      "reproduced": false
+    },
+    {
+      "id": "arxiv:2612.06159",
+      "version": "v1",
+      "title": "RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model",
+      "url": "https://arxiv.org/abs/2612.06159",
+      "first_submitted_at": "2026-12-03T17:45:35Z",
+      "change_kind": "FIRST_DISCOVERY_OF_RECENT_V1",
+      "verification_level": "ORIGINAL_ABSTRACT_AND_PROJECT_PAGE_STATIC_ONLY",
+      "code_status": "PROJECT_PAGE_REACHABLE;CODE_NOT_VERIFIED",
+      "recommendation": "BACKGROUND_FOR_REFERENCE_EXECUTABILITY_AND_MODEL_ERROR",
+      "notes": "A tracker-guided differentiable robot dynamics rollout sends execution-error gradients back to a motion diffusion model. This is not the same architecture as SuperMimic predictive dynamics and is not Q1 evidence.",
+      "dedup_key": "arxiv:2612.06159@v1",
+      "first_seen_on": "2026-12-06",
+      "feed_announced_on": "2026-12-03",
+      "last_fetched_at": "2026-12-06T01:36:30Z",
+      "reported_in": "reports/research/2026-12-06/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-06.json",
+      "asset_status": "PROJECT_PAGE_REACHABLE;CODE_MODEL_DATA_NOT_VERIFIED",
+      "source_executed": false,
+      "reproduced": false
+    },
+    {
+      "id": "arxiv:2612.06320",
+      "version": "v1",
+      "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
+      "url": "https://arxiv.org/abs/2612.06320",
+      "first_submitted_at": "2026-12-03T18:59:56Z",
+      "change_kind": "FIRST_DISCOVERY_OF_RECENT_V1",
+      "verification_level": "ORIGINAL_ABSTRACT_AND_PROJECT_PAGE_STATIC_ONLY",
+      "code_status": "PROJECT_PAGE_REACHABLE;CODE_NOT_VERIFIED",
+      "recommendation": "BACKGROUND_FOR_WEARABLE_OCCLUSION_ROBUSTNESS",
+      "notes": "Fuses a body-facing event camera and sparse body-worn IMUs for egocentric full-body pose. Author reports MPJPE reductions of 8.4%, 22.1% and 49.9% on named datasets; not a wrist-precision or head-mounted SLAM result.",
+      "dedup_key": "arxiv:2612.06320@v1",
+      "first_seen_on": "2026-12-06",
+      "feed_announced_on": "2026-12-03",
+      "last_fetched_at": "2026-12-06T01:36:30Z",
+      "reported_in": "reports/research/2026-12-06/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-06.json",
+      "asset_status": "PROJECT_PAGE_REACHABLE;CODE_MODEL_DATA_LICENSE_NOT_VERIFIED",
+      "source_executed": false,
+      "reproduced": false
+    },
+    {
+      "id": "arxiv:2612.06236",
+      "version": "v1",
+      "title": "Compensating for Time Delay in Risk-Sensitive Teleoperation",
+      "url": "https://arxiv.org/abs/2612.06236",
+      "first_submitted_at": "2026-12-03T18:36:20Z",
+      "change_kind": "FIRST_DISCOVERY_OF_RECENT_V1",
+      "verification_level": "ORIGINAL_ABSTRACT_STATIC_ONLY",
+      "code_status": "NOT_VERIFIED",
+      "recommendation": "BACKGROUND_FOR_LONG_TERM_TELEOP_DELAY_HANDLING",
+      "notes": "Risk-sensitive theory-of-mind action prediction is confidence-gated with delayed commands; abstract reports a 14-person TurtleBot 4 study. Not head-worn control or humanoid evidence.",
+      "dedup_key": "arxiv:2612.06236@v1",
+      "first_seen_on": "2026-12-06",
+      "feed_announced_on": "2026-12-03",
+      "last_fetched_at": "2026-12-06T01:36:30Z",
+      "reported_in": "reports/research/2026-12-06/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-06.json",
+      "asset_status": "CODE_MODEL_DATA_NOT_VERIFIED",
+      "source_executed": false,
+      "reproduced": false
+    }
+  ],
+  "new_hypotheses": 0,
+  "q1_central_state_preserved": true,
+  "q1_central_state_sha_preserved": true,
+  "server_git_status": "NOT_INDEPENDENTLY_OBSERVED",
+  "server_mirror": "PENDING",
+  "no_scientific_execution": true
+}

@@ -1,3 +1,5 @@
+2026-12-07研究：[本分支摘要与中央简报指针](research/2026-12-07/README.md)／[检查](README_RESEARCH_CHECK_2026-12-07.md)。Taming First-Order Gradients 与 Q1 SuperMimic 世界模型更新直接相关，但 Q1 梯度失真尚未证实；H005 仅为 main 的待验证候选，H004 保持。huanyu 状态未核，训练主线不变。完整分析及去重由 [main](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/main/reports/research/2026-12-07/README.md) 维护。
+
 2026-12-06研究：[四项文献简报](research/2026-12-06/README.md)／[检查](README_RESEARCH_CHECK_2026-12-06.md)。今日首次筛到12/3提交的四篇相关论文；H004保持，不改变Q1训练主线。huanyu当前状态未核，见[检查记录](README_RESEARCH_CHECK_2026-12-06.md)。
 
 2026-12-05研究：[三项文献简报](research/2026-12-05/README.md)／[检查](README_RESEARCH_CHECK_2026-12-05.md)。REMA、Thor2、DexTacHIL-RL进入筛选；H004保持，不改变 Q1 训练主线。[发布收据](../data/manifests/research_watch_sync_2026-12-05.json)，服务器镜像待。

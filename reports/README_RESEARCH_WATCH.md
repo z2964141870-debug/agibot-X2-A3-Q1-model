@@ -1,5 +1,7 @@
 # YUANQI 具身智能研究跟踪
 
+2026-12-07研究：[Q1摘要与中央简报指针](research/2026-12-07/README.md)。Taming First-Order Gradients 是 SuperMimic 世界模型策略更新的直接相关工作；H005 仅列为基线后的条件式诊断候选，训练主线不变。完整文献去重见 [main 当日简报](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/main/reports/research/2026-12-07/README.md)。huanyu 状态未核。
+
 2026-12-06研究：[四项文献简报](research/2026-12-06/README.md)／[检查](README_RESEARCH_CHECK_2026-12-06.md)。首次发现12/3提交的StyleWarp、RoboMo、EvEgoIMU与延迟遥操研究；H004保持，Q1训练主线不变，huanyu状态未核。
 
 2026-12-05研究：[三项文献简报](research/2026-12-05/README.md)／[检查](README_RESEARCH_CHECK_2026-12-05.md)。REMA、Thor2、DexTacHIL-RL进入筛选；H004保持，不改变 Q1 训练主线。[发布收据](../data/manifests/research_watch_sync_2026-12-05.json)，服务器镜像待。

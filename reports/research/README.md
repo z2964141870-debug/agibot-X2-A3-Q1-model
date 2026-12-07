@@ -1,5 +1,7 @@
 # 具身智能研究简报索引
 
+最近检查：**2026-12-07**，[Q1摘要](2026-12-07/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-07.md)。Taming First-Order Gradients 直接讨论可微人形世界模型的策略更新梯度；Q1 对应故障尚未验证，H005 仅作基线后候选。HUMANO 榜单/StarVLA 接入与 OpenLambda HUMANO 支持为背景。完整简报及去重由 [main](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/main/reports/research/2026-12-07/README.md) 维护。
+
 最近检查：**2026-12-06**，[四项文献简报](2026-12-06/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-06.md)。12/3提交的四篇相关论文今日首次筛到；H004保持，不改变Q1训练主线。
 
 最近检查：**2026-11-27**，[四项文献简报](2026-11-27/README.md)／[检查](../README_RESEARCH_CHECK_20261127.md)。Effect-Driven Skills、深度传感失效、DexEngine、WorldReforge 进入筛选；H004 保持。

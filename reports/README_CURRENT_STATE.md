@@ -1,5 +1,7 @@
 # YUANQI 当前状态与下一步
 
+2026-12-07研究：[三项简报](research/2026-12-07/README.md)／[检查](README_RESEARCH_CHECK_2026-12-07.md)。首次发现 Taming First-Order Gradients 与 OpenLambda HUMANO 支持；HUMANO 12/6 更新榜单和 StarVLA 接入。H004保持，新增条件式H005候选，不改变Q1训练主线。huanyu状态未核。
+
 2026-12-06研究：[四项文献简报](research/2026-12-06/README.md)／[检查](README_RESEARCH_CHECK_2026-12-06.md)。首次筛到12/3提交的StyleWarp、RoboMo、EvEgoIMU与延迟遥操研究；H004保持，huanyu当前Git/训练状态未核。[发布收据](../data/manifests/research_watch_sync_2026-12-06.json)。
 
 2026-12-05研究：[三项文献简报](research/2026-12-05/README.md)／[检查](README_RESEARCH_CHECK_2026-12-05.md)。REMA、Thor2、DexTacHIL-RL进入筛选；H004保持，不改变 Q1 训练主线。[发布收据](../data/manifests/research_watch_sync_2026-12-05.json)，服务器镜像待。

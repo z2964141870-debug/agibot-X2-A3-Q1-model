@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "automation_id": "yuanqi",
+  "date": "2026-12-07",
+  "triggered_at_utc": "2026-12-07T01:01:58.308Z",
+  "checked_at_utc": "2026-12-07T01:36:01Z",
+  "previous_successful_source_check_at": "2026-12-06T01:36:30Z",
+  "notification_decision": "NOTIFY",
+  "brief": "reports/research/2026-12-07/README.md",
+  "brief_items": 3,
+  "source_counts": {
+    "first_discovered_research_items": 2,
+    "new_dedup_entries": 4,
+    "substantive_repository_updates": 1,
+    "arxiv_api_latest_submission_date": "2026-12-03",
+    "arxiv_new_list_latest_visible_date": "2026-12-04",
+    "repository_release_lists_checked": false
+  },
+  "arxiv_api_snapshots": [
+    {
+      "category": "cs.RO",
+      "snapshot_updated_at": "2026-12-06T00:54:28Z",
+      "latest_returned_submission_at": "2026-12-03T18:59:47Z",
+      "results_returned": 100,
+      "cache_file": "data/research/2026-12-07/arxiv_cs_ro.xml",
+      "cache_observed_at": "2026-12-07T01:15:00Z"
+    },
+    {
+      "category": "cs.LG",
+      "snapshot_updated_at": "2026-12-06T00:53:54Z",
+      "latest_returned_submission_at": "2026-12-03T18:59:55Z",
+      "results_returned": 100,
+      "cache_file": "data/research/2026-12-07/arxiv_cs_lg.xml",
+      "cache_observed_at": "2026-12-07T01:15:00Z"
+    },
+    {
+      "category": "cs.CV",
+      "snapshot_updated_at": "2026-12-06T00:53:43Z",
+      "latest_returned_submission_at": "2026-12-03T18:59:57Z",
+      "results_returned": 100,
+      "cache_file": "data/research/2026-12-07/arxiv_cs_cv.xml",
+      "cache_observed_at": "2026-12-07T01:15:00Z"
+    }
+  ],
+  "arxiv_new_list": {
+    "url": "https://arxiv.org/list/cs.RO/new",
+    "checked_at_utc": "2026-12-07T01:36:01Z",
+    "latest_visible_announcement_batch": "2026-12-04",
+    "scope_note": "The newly visible Taming First-Order Gradients v1 was submitted Dec 3 and announced in the Dec 4 batch; no complete Dec 5-7 coverage was available."
+  },
+  "source_records": [
+    {
+      "id": "arxiv:2612.05318",
+      "version": "v1",
+      "title": "Taming First-Order Gradients in Differentiable World Models for Agile Humanoid Control",
+      "url": "https://arxiv.org/abs/2612.05318v1",
+      "first_submitted_at": "2026-12-03T09:20:34Z",
+      "first_seen_on": "2026-12-07",
+      "change_kind": "FIRST_DISCOVERY_OF_RECENT_V1",
+      "verification_level": "ORIGINAL_ABSTRACT_AND_FULL_HTML_METHOD_EXPERIMENT_LIMITATIONS_CHECKED",
+      "code_status": "NOT_VERIFIED",
+      "asset_status": "CODE_AND_CHECKPOINTS_NOT_VERIFIED",
+      "recommendation": "AFTER_BASELINE_DIAGNOSTIC_ONLY",
+      "dedup_key": "arxiv:2612.05318@v1",
+      "notes": "Author reports a 29-DoF Unitree G1, 440 motions and 3 seeds; 2.7-3.1x fewer GPU hours to SuperMimic convergence and 23-34% lower final kinematic errors. This is not Q1 or hardware evidence. NablaMimic and Audited Gradients are prior gradient clipping/audit related work.",
+      "source_executed": false,
+      "reproduced": false
+    },
+    {
+      "id": "github:Symbiosis-Robotics/HUMANO",
+      "version": "34480f18c4f1939035110cc9f68b45d484bf8528",
+      "title": "HUMANO StarVLA integration and leaderboard update",
+      "url": "https://github.com/Symbiosis-Robotics/HUMANO/commit/34480f18c4f1939035110cc9f68b45d484bf8528",
+      "committed_at": "2026-12-06T09:38:44Z",
+      "first_seen_on": "2026-12-07",
+      "change_kind": "SUBSTANTIVE_BENCHMARK_AND_INTEGRATION_UPDATE",
+      "verification_level": "OFFICIAL_COMMIT_DIFF_STATIC_CHECKED",
+      "code_status": "CHECKPOINT_GUIDES_PUBLIC;ASSETS_NOT_DOWNLOADED_OR_VERIFIED",
+      "asset_status": "NO_CHECKPOINTS_DOWNLOADED;TERMS_NOT_REVIEWED",
+      "recommendation": "BACKGROUND_FOR_EVALUATION_PROTOCOL",
+      "dedup_key": "github:Symbiosis-Robotics/HUMANO@34480f18c4f1939035110cc9f68b45d484bf8528",
+      "notes": "Commit dated Dec 6 adds StarVLA/GR00T N1.7 integration instructions and all-eight-suite checkpoint pointers, plus Dec 4 author-reported leaderboard scores. No benchmark or checkpoint verification was run."
+    },
+    {
+      "id": "github:LambdaHumanoid/openlambda",
+      "version": "2538c2995e5f2a50009132c4f39ace39567baf81",
+      "title": "OpenLambda HUMANO G1 SONIC + Dex3 data/training support",
+      "url": "https://github.com/LambdaHumanoid/openlambda/commit/2538c2995e5f2a50009132c4f39ace39567baf81",
+      "committed_at": "2026-12-03T07:08:07Z",
+      "first_seen_on": "2026-12-07",
+      "change_kind": "FIRST_DISCOVERY_OF_PRIOR_CODE_UPDATE",
+      "verification_level": "OFFICIAL_COMMIT_DIFF_AND_TEST_SOURCE_STATIC_CHECKED",
+      "code_status": "PUBLIC_SOURCE_COMMIT;RUNTIME_UNVERIFIED",
+      "asset_status": "NO_DATA_OR_CHECKPOINT_DOWNLOADED;LICENSE_SCOPE_NOT_AUDITED",
+      "recommendation": "BACKGROUND_FOR_DATA_PIPELINE_AFTER_BASELINE",
+      "dedup_key": "github:LambdaHumanoid/openlambda@2538c2995e5f2a50009132c4f39ace39567baf81",
+      "notes": "Adds HUMANO parquet reader, G1 SONIC + Dex3 action spec and data preparation. Checked-in unit test says proprio_dim 46 and action_dim 78; test not run."
+    },
+    {
+      "id": "github:LambdaHumanoid/openlambda",
+      "version": "bb8a10db398d29d5c6267622e09af7a88b5cd760",
+      "title": "OpenLambda HUMANO support/checkpoint announcement",
+      "url": "https://github.com/LambdaHumanoid/openlambda/commit/bb8a10db398d29d5c6267622e09af7a88b5cd760",
+      "committed_at": "2026-12-03T07:12:40Z",
+      "first_seen_on": "2026-12-07",
+      "change_kind": "FIRST_DISCOVERY_OF_PRIOR_RELEASE_ANNOUNCEMENT",
+      "verification_level": "OFFICIAL_README_DIFF_STATIC_CHECKED;ASSET_LINKS_NOT_OPENED",
+      "code_status": "AUTHOR_ANNOUNCES_ALL_IN_ONE_AND_PER_SUITE_CHECKPOINTS;UNVERIFIED",
+      "asset_status": "NO_MODEL_OR_DATA_DOWNLOADED;LICENSE_SCOPE_NOT_AUDITED",
+      "recommendation": "BACKGROUND_ONLY",
+      "dedup_key": "github:LambdaHumanoid/openlambda@bb8a10db398d29d5c6267622e09af7a88b5cd760",
+      "notes": "Dec 3 README News says HUMANO G1 SONIC + Dex3 support and all-in-one/per-suite checkpoints released. This is a prior release discovered today, not a Dec 7 release."
+    }
+  ],
+  "coverage_limitations": "Bounded screen only: cs.RO/cs.LG/cs.CV API snapshots collected around 01:15 UTC have latest results dated Dec 3; official cs.RO new list shows the Dec 4 announcement batch. No exhaustive cross-domain arXiv, repository-release, Hugging Face, or Dec 5-7 announcement search. Source cache files are local raw material and are not Git payload.",
+  "engineering": {
+    "q1_remote_branch_head": "b2c32f17c04934d7bdbec16a3063e35c50060191",
+    "q1_latest_visible_relevant_record": "reports/DEPLOY_HANDOFF_Q1_FGP_POLICY_TRAINING_V1_20261122.md",
+    "project_host": "huanyu",
+    "entity_root": "/opt/data/private/ZHY",
+    "remote_git_status": "NOT_VERIFIED_SSH_TIMEOUT",
+    "runtime_and_training_status": "NOT_VERIFIED",
+    "local_persistent_q1_checkout": "caa61e06; user changes preserved; not used for edits",
+    "local_persistent_q1_behind_remote_commits": 75
+  },
+  "idea_ids_retained": [
+    "H001",
+    "H004"
+  ],
+  "new_hypotheses": [
+    {
+      "id": "H005",
+      "status": "PENDING_BASELINE_DIAGNOSTIC",
+      "not_an_originality_claim": true
+    }
+  ],
+  "server_git_status": "NOT_INDEPENDENTLY_OBSERVED_SSH_TIMEOUT",
+  "server_mirror": "PENDING",
+  "no_scientific_execution": true
+}

@@ -1,5 +1,7 @@
 # 具身智能研究简报索引
 
+最近检查：**2026-12-07**，[三项简报](2026-12-07/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-07.md)。首次发现 Taming First-Order Gradients 与 OpenLambda HUMANO 支持；HUMANO 榜单和 StarVLA 接入于 12 月 6 日更新。H004 保持，新增条件式 H005；huanyu 状态未核。
+
 最近检查：**2026-12-06**，[四项文献简报](2026-12-06/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-06.md)。首次发现 StyleWarp、RoboMo、EvEgoIMU 与延迟遥操相关工作；H004 保持，huanyu 当前状态未核。
 
 最近检查：**2026-12-05**，[三项文献简报](2026-12-05/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-05.md)。REMA、Thor2、DexTacHIL-RL进入筛选；H004保持。

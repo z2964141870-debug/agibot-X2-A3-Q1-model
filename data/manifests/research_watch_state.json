@@ -2,9 +2,9 @@
   "schema_version": 1,
   "automation_id": "yuanqi",
   "timezone": "Asia/Shanghai",
-  "last_successful_source_check_at": "2026-12-06T01:36:30Z",
-  "last_report_date": "2026-12-06",
-  "last_report_path": "reports/research/2026-12-06/README.md",
+  "last_successful_source_check_at": "2026-12-07T01:36:01Z",
+  "last_report_date": "2026-12-07",
+  "last_report_path": "reports/research/2026-12-07/README.md",
   "initial_check": {
     "mode": "manual",
     "source_scope": "arXiv cs.RO 2026-09-29 推送筛选与三篇原始页面核对；不是全领域或系统查新。",
@@ -7597,28 +7597,110 @@
       "asset_status": "CODE_MODEL_DATA_NOT_VERIFIED",
       "source_executed": false,
       "reproduced": false
+    },
+    {
+      "id": "arxiv:2612.05318",
+      "version": "v1",
+      "title": "Taming First-Order Gradients in Differentiable World Models for Agile Humanoid Control",
+      "url": "https://arxiv.org/abs/2612.05318v1",
+      "first_submitted_at": "2026-12-03T09:20:34Z",
+      "change_kind": "FIRST_DISCOVERY_OF_RECENT_V1",
+      "verification_level": "ORIGINAL_ABSTRACT_AND_FULL_HTML_METHOD_EXPERIMENT_LIMITATIONS_CHECKED;NO_CODE_EXECUTION",
+      "code_status": "NOT_VERIFIED",
+      "recommendation": "AFTER_BASELINE_DIAGNOSTIC_ONLY",
+      "notes": "Author-reported 29-DoF Unitree G1, 440 motions and 3 seeds: 2.7-3.1x fewer GPU hours to SuperMimic convergence; 23-34% lower final kinematic errors. Directly relevant to differentiable humanoid world-model gradients, but not Q1 evidence. Related prior work includes NablaMimic median action-cotangent clipping and Audited Gradients; do not claim gradient clipping/auditing as novel.",
+      "dedup_key": "arxiv:2612.05318@v1",
+      "first_seen_on": "2026-12-07",
+      "feed_announced_on": "2026-12-04",
+      "last_fetched_at": "2026-12-07T01:36:01Z",
+      "reported_in": "reports/research/2026-12-07/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-07.json",
+      "asset_status": "CODE_AND_CHECKPOINTS_NOT_VERIFIED",
+      "source_executed": false,
+      "reproduced": false
+    },
+    {
+      "id": "github:Symbiosis-Robotics/HUMANO",
+      "version": "34480f18c4f1939035110cc9f68b45d484bf8528",
+      "title": "HUMANO adds StarVLA integration and Dec 4 leaderboard results",
+      "url": "https://github.com/Symbiosis-Robotics/HUMANO/commit/34480f18c4f1939035110cc9f68b45d484bf8528",
+      "committed_at": "2026-12-06T09:38:44Z",
+      "change_kind": "SUBSTANTIVE_BENCHMARK_AND_INTEGRATION_UPDATE",
+      "verification_level": "OFFICIAL_COMMIT_DIFF_STATIC_CHECKED;NO_BENCHMARK_RUN",
+      "code_status": "CHECKPOINT_GUIDES_PUBLIC;ASSETS_NOT_DOWNLOADED_OR_VERIFIED",
+      "recommendation": "BACKGROUND_FOR_EVALUATION_PROTOCOL",
+      "notes": "Adds StarVLA/GR00T N1.7 integration instructions, all-eight-suite checkpoint pointers, and author-reported Dec 4 leaderboard results: lambda0 ID/OOD 38.1%/22.6%, CHAMP 33.4%/19.4%, GR00T N1.7 Joint 19.5%/14.1%. G1 VLA benchmark, not Q1 motion tracking evidence.",
+      "dedup_key": "github:Symbiosis-Robotics/HUMANO@34480f18c4f1939035110cc9f68b45d484bf8528",
+      "first_seen_on": "2026-12-07",
+      "last_fetched_at": "2026-12-07T01:36:01Z",
+      "reported_in": "reports/research/2026-12-07/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-07.json",
+      "source_executed": false,
+      "reproduced": false
+    },
+    {
+      "id": "github:LambdaHumanoid/openlambda",
+      "version": "2538c2995e5f2a50009132c4f39ace39567baf81",
+      "title": "OpenLambda adds HUMANO G1 SONIC + Dex3 data and training support",
+      "url": "https://github.com/LambdaHumanoid/openlambda/commit/2538c2995e5f2a50009132c4f39ace39567baf81",
+      "committed_at": "2026-12-03T07:08:07Z",
+      "change_kind": "FIRST_DISCOVERY_OF_PRIOR_CODE_UPDATE",
+      "verification_level": "OFFICIAL_COMMIT_DIFF_AND_TEST_SOURCE_STATIC_CHECKED;NOT_EXECUTED",
+      "code_status": "PUBLIC_SOURCE_COMMIT;RUNTIME_UNVERIFIED",
+      "recommendation": "BACKGROUND_FOR_DATA_PIPELINE_AFTER_BASELINE",
+      "notes": "Adds HUMANO parquet handling, G1 SONIC + Dex3 action specification and data preparation support. Checked-in test declares proprio_dim 46/action_dim 78. Not compatible evidence for Q1 SuperMimic inputs without adaptation.",
+      "dedup_key": "github:LambdaHumanoid/openlambda@2538c2995e5f2a50009132c4f39ace39567baf81",
+      "first_seen_on": "2026-12-07",
+      "last_fetched_at": "2026-12-07T01:36:01Z",
+      "reported_in": "reports/research/2026-12-07/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-07.json",
+      "asset_status": "NO_DATA_OR_CHECKPOINT_DOWNLOADED;LICENSE_SCOPE_NOT_AUDITED",
+      "source_executed": false,
+      "reproduced": false
+    },
+    {
+      "id": "github:LambdaHumanoid/openlambda",
+      "version": "bb8a10db398d29d5c6267622e09af7a88b5cd760",
+      "title": "OpenLambda announces HUMANO support and checkpoints",
+      "url": "https://github.com/LambdaHumanoid/openlambda/commit/bb8a10db398d29d5c6267622e09af7a88b5cd760",
+      "committed_at": "2026-12-03T07:12:40Z",
+      "change_kind": "FIRST_DISCOVERY_OF_PRIOR_RELEASE_ANNOUNCEMENT",
+      "verification_level": "OFFICIAL_README_DIFF_STATIC_CHECKED;ASSET_LINKS_NOT_OPENED",
+      "code_status": "AUTHOR_ANNOUNCES_ALL_IN_ONE_AND_PER_SUITE_CHECKPOINTS;UNVERIFIED",
+      "recommendation": "BACKGROUND_ONLY",
+      "notes": "README News says HUMANO G1 SONIC + Dex3 data/post-training support and all-in-one plus per-suite checkpoints released on Dec 3. Not a Dec 7 release; checkpoint availability, terms and integrity not verified.",
+      "dedup_key": "github:LambdaHumanoid/openlambda@bb8a10db398d29d5c6267622e09af7a88b5cd760",
+      "first_seen_on": "2026-12-07",
+      "last_fetched_at": "2026-12-07T01:36:01Z",
+      "reported_in": "reports/research/2026-12-07/README.md",
+      "check_manifest": "data/manifests/research_watch_check_2026-12-07.json",
+      "asset_status": "NO_MODEL_OR_DATA_DOWNLOADED;LICENSE_SCOPE_NOT_AUDITED",
+      "source_executed": false,
+      "reproduced": false
     }
   ],
   "idea_ids": [
-    "H001"
+    "H001",
+    "H004",
+    "H005"
   ],
   "operational_status": {
     "scheduled_task_config": "ACTIVE",
     "first_scheduled_run": "TRIGGER_AND_RESEARCH_VERIFIED",
     "last_error": {
-      "recorded_at": "2026-12-06T01:36:30Z",
+      "recorded_at": "2026-12-07T01:36:01Z",
       "scope": "bounded_source_screen_and_engineering_host_read",
-      "sources": "Four Dec 3 papers were first discovered on Dec 6. Latest API snapshots return Dec 3 submissions; no exhaustive repository-release or cross-domain check.",
+      "sources": "First discovered the Dec 3 Taming First-Order Gradients paper; checked Dec 6 HUMANO integration/benchmark update and first discovered Dec 3 OpenLambda HUMANO implementation/release commits. Arxiv new list currently observed through Dec 4; API snapshots still end Dec 3. No exhaustive repository-release or cross-domain check.",
       "server": "huanyu SSH read-only connect timed out; host Git/runtime not independently observed; mirror remains PENDING."
     },
     "first_scheduled_trigger_at": "2026-09-30T01:01:12.375Z",
-    "last_scheduled_source_check_at": "2026-12-06T01:36:30Z",
-    "last_coverage_note": "Dec 6 cs.RO/cs.LG/cs.CV API snapshots return latest submissions dated Dec 3; Dec 4–6 range query returned zero. Four Dec 3 papers first discovered today; bounded coverage only. huanyu read-only SSH timed out; current host Git/runtime unknown.",
-    "last_scheduled_trigger_at": "2026-12-06T01:03:42.247Z",
+    "last_scheduled_source_check_at": "2026-12-07T01:36:01Z",
+    "last_coverage_note": "Dec 7 check: arXiv cs.RO new list visible through Dec 4; existing cs.RO/cs.LG/cs.CV API snapshots still return Dec 3 submissions. First discovered Taming First-Order Gradients and prior OpenLambda HUMANO commits; checked Dec 6 HUMANO update. Bounded coverage only, not exhaustive for Dec 5–7. huanyu read-only SSH timed out; host Git/runtime unknown.",
+    "last_scheduled_trigger_at": "2026-12-07T01:01:58.308Z",
     "last_run_interrupted": false,
     "last_run_resumed": false,
     "last_interrupted_check_manifest": "data/manifests/research_watch_check_20261003.json",
-    "last_check_outcome": "FOUR_FIRST_DISCOVERIES_H004_RETAINED",
+    "last_check_outcome": "TAMING_FIRST_DISCOVERY_H005_CANDIDATE_H004_RETAINED",
     "last_resumed_from_trigger_at": "2026-11-12T01:05:15.710Z",
     "publication_status": "DOCUMENTS_PUBLISHED_AND_INDEPENDENTLY_VERIFIED_SERVER_MIRROR_PENDING",
     "previous_sync_failure_resolved_connection_at": "2026-10-12T09:09:40+08:00",
@@ -7657,8 +7739,8 @@
       "same_ssh_problem_as_local_engineering_record": "reports/README_A3_CONTROLLER_ADAPTER_20261010.md"
     },
     "pending_sync_dates": [],
-    "latest_sync_receipt_path": "data/manifests/research_watch_sync_2026-12-06.json",
-    "last_notification_reason": "Four first-discovered Dec 3 papers cover gait phase alignment, differentiable dynamics feedback, egocentric event-camera plus IMU motion capture, and risk-sensitive teleoperation delay.",
+    "latest_sync_receipt_path": "data/manifests/research_watch_sync_2026-12-07.json",
+    "last_notification_reason": "Taming First-Order Gradients is directly relevant to SuperMimic world-model learning; HUMANO published a Dec 6 integration/leaderboard update; OpenLambda HUMANO support was newly discovered.",
     "user_action_issues": [
       {
         "id": "RECORD_CREDENTIAL_20261012",
@@ -7922,7 +8004,7 @@
       "assets": "No models/datasets/videos/runtime downloaded or checked. Paper supplements/Anchor/Koopman author implementations not confirmed."
     },
     "context_refreshed_at": "2026-12-06T01:36:30Z",
-    "current_engineering": "Q1 local/remote branch head e0971264 contains the Dec 5 research receipt. Latest verified engineering phase record remains f871b80c (Nov 22 FGP policy training handoff) with lower-limb phase lag, toe drag and contact semantics as recorded topics. Read-only SSH to huanyu timed out; host Git and runtime status are not verified. SONIC kplanner remains the user-validated field standing baseline. H004 remains the only research hypothesis. No code, model or data was executed/downloaded.",
+    "current_engineering": "Q1 GitHub origin/Q1 head b2c32f17 contains the Dec 6 research check. Latest visible engineering phase record remains f871b80c (Nov 22 FGP policy training handoff) with lower-limb phase lag, toe drag and contact semantics as recorded topics. Read-only SSH to huanyu timed out on Dec 7; canonical /opt/data/private/ZHY Git and runtime status are not verified. SONIC kplanner remains the user-validated field standing baseline. H004 remains; H005 is a pending baseline diagnostic candidate only. No code, model or data was executed/downloaded.",
     "concurrent_Q1_base": "e09712645788f8fc02266a2cb0924ef430e09b96",
     "record_sync_20261105": {
       "documents_verified_at": "2026-11-05T12:09:30+08:00",
@@ -8021,5 +8103,5 @@
     }
   },
   "dedup_rule": "同 ID/版本不重复转述；新版本或代码发布只有实质变化才再次报告，记录变化说明。",
-  "latest_check_manifest": "data/manifests/research_watch_check_2026-12-06.json"
+  "latest_check_manifest": "data/manifests/research_watch_check_2026-12-07.json"
 }

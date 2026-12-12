@@ -1,3 +1,5 @@
+2026-12-12研究：[Q1 摘要](research/2026-12-12/README.md)／[检查](README_RESEARCH_CHECK_2026-12-12.md)。TrackBack、Hybrid Transitions 与 CanonMimic 作为当前跟随/世界模型和长期跨本体相关工作；H004/H005 保持，不改变 Q1 训练主线。完整方法与来源去重由 [main 简报](<https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/daaf36f86e82aa131a969b026f685847c4d41b9d/reports/research/2026-12-12/README.md>) 维护；huanyu 当前作业状态未核。
+
 # 具身智能研究简报索引
 
 最近检查：**2026-12-07**，[Q1摘要](2026-12-07/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-07.md)。Taming First-Order Gradients 直接讨论可微人形世界模型的策略更新梯度；Q1 对应故障尚未验证，H005 仅作基线后候选。HUMANO 榜单/StarVLA 接入与 OpenLambda HUMANO 支持为背景。完整简报及去重由 [main](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/main/reports/research/2026-12-07/README.md) 维护。

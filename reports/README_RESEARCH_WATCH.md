@@ -1,3 +1,5 @@
+2026-12-12研究：[Q1 摘要](research/2026-12-12/README.md)／[检查](README_RESEARCH_CHECK_2026-12-12.md)。TrackBack、Hybrid Transitions 与 CanonMimic 作为当前跟随/世界模型和长期跨本体相关工作；H004/H005 保持，不改变 Q1 训练主线。完整方法与来源去重由 [main 简报](<https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/daaf36f86e82aa131a969b026f685847c4d41b9d/reports/research/2026-12-12/README.md>) 维护；huanyu 当前作业状态未核。
+
 # YUANQI 具身智能研究跟踪
 
 2026-12-07研究：[Q1摘要与中央简报指针](research/2026-12-07/README.md)。Taming First-Order Gradients 是 SuperMimic 世界模型策略更新的直接相关工作；H005 仅列为基线后的条件式诊断候选，训练主线不变。完整文献去重见 [main 当日简报](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/main/reports/research/2026-12-07/README.md)。huanyu 状态未核。

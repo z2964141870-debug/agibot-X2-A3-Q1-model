@@ -1,3 +1,5 @@
+2026-12-12研究：[三项简报](research/2026-12-12/README.md)／[检查](README_RESEARCH_CHECK_2026-12-12.md)。TrackBack 将闭环执行误差反传到人体动作参考，补充 H005 相关工作；Hybrid Transitions 讨论接触事件时刻梯度，CanonMimic 提供跨本体接口背景。H004/H005 保持，不改变训练主线；huanyu 实时作业状态未核。
+
 # 具身智能研究简报索引
 
 最近检查：**2026-12-07**，[三项简报](2026-12-07/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-07.md)。首次发现 Taming First-Order Gradients 与 OpenLambda HUMANO 支持；HUMANO 榜单和 StarVLA 接入于 12 月 6 日更新。H004 保持，新增条件式 H005；huanyu 状态未核。

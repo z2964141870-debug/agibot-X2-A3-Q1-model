@@ -1,3 +1,5 @@
+2026-12-15研究：[Q1 摘要](research/2026-12-15/README.md)／[检查](README_RESEARCH_CHECK_2026-12-15.md)。SHADOW、HumarGen、DexAnchor 为跟随、手腕及重定向相关工作；H004/H005 和 Q1 训练主线保持。完整研究及去重见 [main](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/87248a8bfc0c67cfa878c62122d43b9542ecc35d/reports/research/2026-12-15/README.md)；huanyu 当前状态未核。
+
 2026-12-12研究：[Q1 摘要](research/2026-12-12/README.md)／[检查](README_RESEARCH_CHECK_2026-12-12.md)。TrackBack、Hybrid Transitions 与 CanonMimic 作为当前跟随/世界模型和长期跨本体相关工作；H004/H005 保持，不改变 Q1 训练主线。完整方法与来源去重由 [main 简报](<https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/daaf36f86e82aa131a969b026f685847c4d41b9d/reports/research/2026-12-12/README.md>) 维护；huanyu 当前作业状态未核。
 
 2026-12-07研究：[本分支摘要与中央简报指针](research/2026-12-07/README.md)／[检查](README_RESEARCH_CHECK_2026-12-07.md)。Taming First-Order Gradients 与 Q1 SuperMimic 世界模型更新直接相关，但 Q1 梯度失真尚未证实；H005 仅为 main 的待验证候选，H004 保持。huanyu 状态未核，训练主线不变。完整分析及去重由 [main](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/main/reports/research/2026-12-07/README.md) 维护。

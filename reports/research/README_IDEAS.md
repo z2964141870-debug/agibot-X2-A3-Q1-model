@@ -1,3 +1,7 @@
+## 2026-12-15 相关工作补充
+
+[SHADOW](https://arxiv.org/abs/2612.18505)补充可微世界模型的地形和脚接触梯度路径，关联 H005；[HumarGen](https://arxiv.org/abs/2612.17873)补充手腕跟踪与肘姿态、[DexAnchor](https://arxiv.org/abs/2612.18819)补充身体相对关系重定向。均为相关工作，不新增假设或原创性结论。
+
 ## 2026-12-12 相关工作补充
 
 [TrackBack](https://arxiv.org/abs/2612.16392)补充将闭环跟踪误差经冻结策略和可微世界模型反传到人形动作参考的工作，训练/验证主要为 G1 MuJoCo，且长回放存在航向漂移边界；与 H005 的梯度质量诊断相关，但不是 Q1 结果，也不支持“反传动作梯度”本身的新颖性。[Model-Based RL Through Hybrid Transitions](https://arxiv.org/abs/2612.17195)补充接触事件时刻变化对可微策略梯度的影响，适用前提是 Q1 实际使用接触可微梯度。[CanonMimic](https://arxiv.org/abs/2612.17317)补充动作尺度、参考坐标、关节零位和形态单位的跨本体接口标准化。三篇 arXiv 页面日期为 2026-12-10，在 12-11 cs.RO recent 批次可见，本轮首次纳入简报；本期不新增假设，H004/H005 保持。

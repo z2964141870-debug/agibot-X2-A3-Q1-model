@@ -1,3 +1,5 @@
+最近检查：**2026-12-15**，[三项简报](2026-12-15/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-15.md)。SHADOW、HumarGen、DexAnchor；H004/H005 保持。
+
 2026-12-12研究：[三项简报](research/2026-12-12/README.md)／[检查](README_RESEARCH_CHECK_2026-12-12.md)。TrackBack 将闭环执行误差反传到人体动作参考，补充 H005 相关工作；Hybrid Transitions 讨论接触事件时刻梯度，CanonMimic 提供跨本体接口背景。H004/H005 保持，不改变训练主线；huanyu 实时作业状态未核。
 
 # 具身智能研究简报索引

@@ -1,3 +1,5 @@
+最近检查：**2026-12-16**，[三项简报](2026-12-16/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-16.md)。MATCHA、接触感知简化动力学、短时世界模型规划；H004/H005 保持。
+
 最近检查：**2026-12-15**，[三项简报](2026-12-15/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-15.md)。SHADOW、HumarGen、DexAnchor；H004/H005 保持。
 
 2026-12-12研究：[三项简报](research/2026-12-12/README.md)／[检查](README_RESEARCH_CHECK_2026-12-12.md)。TrackBack 将闭环执行误差反传到人体动作参考，补充 H005 相关工作；Hybrid Transitions 讨论接触事件时刻梯度，CanonMimic 提供跨本体接口背景。H004/H005 保持，不改变训练主线；huanyu 实时作业状态未核。

@@ -1,3 +1,5 @@
+2026-12-16研究：[三项简报](research/2026-12-16/README.md)／[检查](README_RESEARCH_CHECK_2026-12-16.md)。MATCHA 关注控制器切换与参考时序，接触简化动力学关注模型漏洞，短时世界模型规划作为背景；H004/H005 保持，huanyu 运行状态未核。
+
 2026-12-15研究：[三项简报](research/2026-12-15/README.md)／[检查](README_RESEARCH_CHECK_2026-12-15.md)。SHADOW 关注世界模型的地形/接触梯度，HumarGen 关注连续手腕跟踪中的肘姿态，DexAnchor 关注身体相对接触；H004/H005 保持，huanyu 运行状态未核。
 
 2026-12-14检查：复核 arXiv cs.RO/cs.LG/cs.CV/cs.AI recent 仍为 2026-12-11 批次，未发现新的实质论文/版本/代码变化；仅更新检查记录，H004/H005与训练主线保持。huanyu 状态未核。

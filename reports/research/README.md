@@ -1,3 +1,5 @@
+最近检查：**2026-12-17**，[三项简报](2026-12-17/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-17.md)；H004/H005 保持。
+
 最近检查：**2026-12-16**，[三项简报](2026-12-16/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-16.md)。MATCHA、接触感知简化动力学、短时世界模型规划；H004/H005 保持。
 
 最近检查：**2026-12-15**，[三项简报](2026-12-15/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-15.md)。SHADOW、HumarGen、DexAnchor；H004/H005 保持。

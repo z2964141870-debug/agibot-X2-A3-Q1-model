@@ -1,3 +1,5 @@
+最近检查：**2026-12-17**，[Q1 摘要](2026-12-17/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-17.md)；[main 完整简报](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/75b753258bab927619cff9f5e5710218903c759c/reports/research/2026-12-17/README.md)。
+
 最近检查：**2026-12-16**，[Q1 摘要](2026-12-16/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-16.md)；[main 完整简报](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/209785d8c601cd4755bba63ed04391ff6a9131cf/reports/research/2026-12-16/README.md)。
 
 最近检查：**2026-12-15**，[Q1 摘要](2026-12-15/README.md)／[检查](../README_RESEARCH_CHECK_2026-12-15.md)；[main 完整简报](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/87248a8bfc0c67cfa878c62122d43b9542ecc35d/reports/research/2026-12-15/README.md)。

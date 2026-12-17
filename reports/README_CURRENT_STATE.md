@@ -1,3 +1,5 @@
+2026-12-17研究：[Q1 摘要](research/2026-12-17/README.md)／[检查](README_RESEARCH_CHECK_2026-12-17.md)。视觉世界模型、跨本体足接触及 A3 闭环动作先验；H004/H005 和训练主线保持，[main 完整简报](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/75b753258bab927619cff9f5e5710218903c759c/reports/research/2026-12-17/README.md)，huanyu 状态未核。
+
 2026-12-16研究：[Q1 摘要](research/2026-12-16/README.md)／[检查](README_RESEARCH_CHECK_2026-12-16.md)。MATCHA、接触感知动力学与短时规划；H004/H005及训练主线保持，[main 完整简报](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/209785d8c601cd4755bba63ed04391ff6a9131cf/reports/research/2026-12-16/README.md)，huanyu 状态未核。
 
 2026-12-15研究：[Q1 摘要](research/2026-12-15/README.md)／[检查](README_RESEARCH_CHECK_2026-12-15.md)。SHADOW、HumarGen、DexAnchor 为跟随、手腕及重定向相关工作；H004/H005 和 Q1 训练主线保持。完整研究及去重见 [main](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/87248a8bfc0c67cfa878c62122d43b9542ecc35d/reports/research/2026-12-15/README.md)；huanyu 当前状态未核。

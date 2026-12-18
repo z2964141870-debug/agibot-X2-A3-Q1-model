@@ -84,9 +84,18 @@ def _yaw_mat64(R: np.ndarray) -> np.ndarray:
 class PureNumpyQ1IK:
     """Zero-dependency pure-NumPy 28-DOF Q1 FK + Geometric Jacobian DLS IK solver."""
 
-    def __init__(self, kin_json: Path = DEFAULT_KIN_JSON, *, n_iters: int = 3) -> None:
+    def __init__(self, kin_json: Path = DEFAULT_KIN_JSON, *, n_iters: int = 3, ik_cfg: dict | None = None) -> None:
         with open(kin_json) as f:
             cfg = json.load(f)
+        ic = ik_cfg or {}
+        margin_std = float(ic.get("joint_limit_margin_ratio", 0.025))
+        margin_ank_w = float(ic.get("ankle_waist_margin_ratio", 0.065))
+        min_knee = float(ic.get("min_knee_bend_rad", 0.050))
+        self.min_ankle_sep_m = float(ic.get("min_ankle_lateral_sep_m", 0.115))
+        self.min_pelvis_z_m = float(ic.get("min_pelvis_z_m", 0.280))
+        self.max_dp_m = float(ic.get("ik_step_max_dp_m", 0.080))
+        self.max_drot_rad = float(ic.get("ik_step_max_drot_rad", 0.250))
+        self.max_dq_rad = float(ic.get("ik_step_max_dq_rad", 0.350))
         self.bodies: list[str] = list(cfg["bodies"])
         self.parent: list[int] = [int(x) for x in cfg["parent"]]
         self.joint_idx: list[int] = [int(x) for x in cfg["joint_idx"]]
@@ -111,15 +120,15 @@ class PureNumpyQ1IK:
         q_lo = np.asarray(cfg["q_lo"], dtype=np.float64)
         q_hi = np.asarray(cfg["q_hi"], dtype=np.float64)
         span = q_hi - q_lo
-        margins = 0.025 * span
+        margins = margin_std * span
         for j in (5, 11, 12):
-            margins[j] = 0.065 * span[j]
+            margins[j] = margin_ank_w * span[j]
         self.q_lo = q_lo + margins
         self.q_hi = q_hi - margins
-        self.q_lo[3] = max(self.q_lo[3], 0.05)
-        self.q_lo[9] = max(self.q_lo[9], 0.05)
+        self.q_lo[3] = max(self.q_lo[3], min_knee)
+        self.q_lo[9] = max(self.q_lo[9], min_knee)
         self.q_default = np.asarray(cfg["default_q"], dtype=np.float64)
-        self.n_iters = int(n_iters)
+        self.n_iters = int(ic.get("ik_iters", n_iters))
 
         self.p_cur = np.array([0.0, 0.0, 0.421324], dtype=np.float64)
         self.R_cur = np.eye(3, dtype=np.float64)
@@ -223,8 +232,8 @@ class PureNumpyQ1IK:
         h_yaw = _yaw_mat64(R_pel64)
         lat = h_yaw[:, 1]
         sep = float(np.dot(p_la - p_ra, lat))
-        if sep < 0.115:
-            push = 0.5 * (0.115 - sep)
+        if sep < self.min_ankle_sep_m:
+            push = 0.5 * (self.min_ankle_sep_m - sep)
             p_la = p_la + push * lat
             p_ra = p_ra - push * lat
         p_la[2] = max(p_la[2], Q1_ANKLE_Z_STAND)
@@ -245,7 +254,7 @@ class PureNumpyQ1IK:
         q_prev = self.q_cur.copy()
 
         p_pel_tgt = b[0].copy()
-        p_pel_tgt[2] = max(p_pel_tgt[2], 0.280)
+        p_pel_tgt[2] = max(p_pel_tgt[2], self.min_pelvis_z_m)
         # Keep planted stance foot strictly flat (wr=28.0), relax orientation weight on high-lifted swing foot
         # (z > 7cm -> wr smoothly 28 -> 8) so lifting a leg 20-28cm never twists hip_yaw to hit ankle limits!
         wr_l = 28.0 - 20.0 * float(np.clip((p_la[2] - 0.07) / 0.09, 0.0, 1.0))
@@ -289,9 +298,9 @@ class PureNumpyQ1IK:
                     g -= w2 * (Jr.T @ er)
 
             dq = np.linalg.solve(H, -g)
-            self.p_cur += np.clip(dq[:3], -0.08, 0.08)
-            self.R_cur = _so3_exp(np.clip(dq[3:6], -0.25, 0.25)) @ self.R_cur
-            self.q_cur = np.clip(self.q_cur + np.clip(dq[6:], -0.35, 0.35), self.q_lo, self.q_hi)
+            self.p_cur += np.clip(dq[:3], -self.max_dp_m, self.max_dp_m)
+            self.R_cur = _so3_exp(np.clip(dq[3:6], -self.max_drot_rad, self.max_drot_rad)) @ self.R_cur
+            self.q_cur = np.clip(self.q_cur + np.clip(dq[6:], -self.max_dq_rad, self.max_dq_rad), self.q_lo, self.q_hi)
 
         return (
             self.p_cur.astype(np.float32).copy(),

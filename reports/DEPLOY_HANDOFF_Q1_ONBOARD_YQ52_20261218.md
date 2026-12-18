@@ -2,6 +2,7 @@
 
 - **唯一权威 Git 分支**：`git@github.com:z2964141870-debug/agibot-X2-A3-Q1-model.git`（分支 `Q1`）
 - **唯一权威代码目录**：`script/q1_deploy_yq52_onboard/`
+- **唯一实时可调参数表（YAML）**：`script/q1_deploy_yq52_onboard/onboard/config/teleop_limits.yaml`
 - **模型与实机日志清单**：`data/manifests/q1_onboard_yq52_baseline_20261218.json`
 
 ---

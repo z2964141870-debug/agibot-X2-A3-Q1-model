@@ -113,13 +113,14 @@ def _v52_yaw_mat(R: np.ndarray) -> np.ndarray:
 
 def _v52_clamp_r_ref(R_win10: np.ndarray, max_tilt_rad: float = 0.5585) -> np.ndarray:
     """Bit-exact fast port of morphmimic_v4_runtime_np.clamp_r_ref_live_np (>32 deg tilt guardrail)."""
-    # When R[2,2] >= 0.96 (tilt < 16.2 deg), ||so3_log(Ry.T @ R)|| is strictly < 0.45 < 0.5585 rad.
-    if float(np.min(R_win10[:, 2, 2])) >= 0.96:
+    # Fast skip only when worst-case tilt arccos(R[2,2]) is guaranteed below max_tilt_rad
+    cos_safe = max(0.96, math.cos(0.80 * max_tilt_rad))
+    if float(np.min(R_win10[:, 2, 2])) >= cos_safe:
         return R_win10
     out = R_win10.copy()
     for k in range(10):
         Rk = out[k]
-        if float(Rk[2, 2]) >= 0.96:
+        if float(Rk[2, 2]) >= cos_safe:
             continue
         Rk64 = Rk.astype(np.float64)
         Ry = _v52_yaw_mat(Rk).astype(np.float64)
@@ -131,7 +132,13 @@ def _v52_clamp_r_ref(R_win10: np.ndarray, max_tilt_rad: float = 0.5585) -> np.nd
     return out
 
 
-def build_v52_motion_goal530_from_window11(w: fe.FeasibleWindow11, robot_R: np.ndarray, out_530: np.ndarray) -> None:
+def build_v52_motion_goal530_from_window11(
+    w: fe.FeasibleWindow11,
+    robot_R: np.ndarray,
+    out_530: np.ndarray,
+    *,
+    max_tilt_rad: float = 0.5585,
+) -> None:
     """Bit-exact v5.2 530D motion goal from 11-frame window [t-1, t..t+9] (smooth=True, dt=0.02)."""
     q_ext = np.asarray(w.q, dtype=np.float32)   # (11, 22)
     p_ext = np.asarray(w.p, dtype=np.float32)   # (11, 3)
@@ -156,7 +163,7 @@ def build_v52_motion_goal530_from_window11(w: fe.FeasibleWindow11, robot_R: np.n
 
     q_w = q_sm[1:]
     p_w = p_sm[1:]
-    R_w = _v52_clamp_r_ref(np.asarray(w.R[1:], dtype=np.float32), max_tilt_rad=0.5585)
+    R_w = _v52_clamp_r_ref(np.asarray(w.R[1:], dtype=np.float32), max_tilt_rad=max_tilt_rad)
 
     h0 = _v52_yaw_mat(R_w[0])
     dp_h = (p_w - p_w[0:1]) @ h0
@@ -450,11 +457,13 @@ class Policy:
     cfg = {"dt_s": 0.020, "joint_names": fe.Q1_JOINT_NAMES}
 
     def __init__(self, onnx, stand_start, com_support_guard, *, threads: int | None = None,
-                 vel_ema_alpha: float = 1.0, target_ema_alpha: float = 1.0):
+                 vel_ema_alpha: float = 1.0, target_ema_alpha: float = 1.0,
+                 v52_max_tilt_rad: float = 0.5585):
         if not (0.0 < vel_ema_alpha <= 1.0 and 0.0 < target_ema_alpha <= 1.0):
             raise ValueError("EMA alphas must be in (0, 1]")
         self.vel_ema_alpha = vel_ema_alpha
         self.target_ema_alpha = target_ema_alpha
+        self.v52_max_tilt_rad = float(v52_max_tilt_rad)
         self._reset_ema()
         self.fast = get_fast_math()
         self.session = cpu_session(onnx, threads=threads)
@@ -572,7 +581,9 @@ class Policy:
             self.history[0, -1] = self._obs_buf
 
         if self.is_v52_goal530:
-            build_v52_motion_goal530_from_window11(w, fb.R, self._goal530_buf[0])
+            build_v52_motion_goal530_from_window11(
+                w, fb.R, self._goal530_buf[0], max_tilt_rad=self.v52_max_tilt_rad,
+            )
             if not (np.isfinite(self.history).all() and np.isfinite(self._goal530_buf).all()):
                 raise ValueError("Nonfinite v5.2 policy input")
         elif not (np.isfinite(self.history).all() and np.isfinite(self._goal_buf).all() and np.isfinite(self._fb_buf).all()):

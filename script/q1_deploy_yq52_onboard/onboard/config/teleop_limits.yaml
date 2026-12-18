@@ -1,0 +1,86 @@
+# ==============================================================================
+# Q1 板端 Split-B 遥操全局限幅、增益、平滑与安全参数表 (实时加载生效)
+# 文件路径: script/q1_deploy_yq52_onboard/onboard/config/teleop_limits.yaml
+#
+# 使用方法:
+#   1. 修改完第 1~3 节（PC 前端参数）后，重启 PC 发送端 `bash pc/launch_pc_sender.sh` 即刻生效；
+#   2. 修改完第 4 节（Q1 板端参数）后，同步到板端并重启 `bash launch_onboard_tmux.sh` 即刻生效；
+#   3. 写错键名或超出安全边界时，启动会立即报错拦截，不会静默失效。
+# ==============================================================================
+
+# 1. 躯干 / 骨盆弯腰与侧倾姿态映射 (PC 前端: PICO 与串口 FGP 衣服共用)
+# 注: Q1 硬件无 waist_pitch 腰俯仰电机，向前弯腰靠压低躯干/骨盆俯仰目标驱动双髋 hip_pitch。
+torso_pelvis_orientation:
+  upright_pitch_guard: false      # 是否启用 eng6 直立锁腰 (false = 纯净原版 v5.2 正常弯腰; true = 不深蹲时锁死在 5~7.5 deg)
+  fgp_auto_debias: false          # 是否启用 FGP 双脚站立俯仰自动扣零偏 (false = 关闭，防止弯腰被当零偏减掉)
+  fgp_foot_lift_boost: false      # 是否启用 FGP 摆动脚额外抬高补偿 (false = 原版 1:1 比例)
+  spine_pitch_offset_deg: 6.0     # 真人脊柱立正基准前倾补偿角 (deg)
+  torso_pitch_gain: 0.75          # 真人脊柱前弯角 -> Q1 躯干前倾比例 (0.10 ~ 1.50)
+  torso_pitch_min_deg: -3.5       # Q1 躯干向后仰上限 (deg, 建议 -10.0 ~ 0.0)
+  torso_pitch_max_deg: 22.0       # Q1 躯干向前弯腰上限 (deg, 原版 22.0; 想弯腰更深可调至 26.0 ~ 32.0)
+  torso_roll_gain: 0.75           # 真人脊柱侧倾 -> Q1 躯干侧倾比例 (0.10 ~ 1.50)
+  torso_roll_max_deg: 12.0        # Q1 躯干左右侧倾对称上限 (±deg)
+  pelvis_pitch_gain: 0.30         # Q1 躯干前倾耦合带动骨盆前倾比例 (0.0 ~ 1.0; 想屈髋更明显可调至 0.38 ~ 0.45)
+  pelvis_pitch_bias_deg: 1.2      # Q1 骨盆站立静态前倾偏置 (deg)
+  pelvis_pitch_min_deg: -2.0      # Q1 骨盆后仰上限 (deg)
+  pelvis_pitch_max_deg: 8.5       # Q1 骨盆直接前倾目标上限 (deg, 原版 8.5; 想深弯腰可配合调至 12.0 ~ 15.0)
+  pelvis_roll_gain: 0.30          # Q1 躯干侧倾耦合带动骨盆侧倾比例 (0.0 ~ 1.0)
+  pelvis_roll_max_deg: 6.0        # Q1 骨盆左右侧倾对称上限 (±deg)
+
+# 2. 人体->Q1 几何缩放、步宽防自碰与全身 IK 关节软限位 (PC 前端)
+retargeting_and_ik:
+  delay_frames: 9                 # 50 Hz 预览窗口帧数 (9 帧 = 180 ms 预览契约，建议保持 9)
+  ik_iters: 3                     # 每帧 28-DOF 雅可比 DLS IK 迭代次数 (1 ~ 8)
+  leg_scale_min: 0.38             # 真人腿长 -> Q1 腿长(0.3569m) 缩放下限
+  leg_scale_max: 0.68             # 真人腿长 -> Q1 腿长(0.3569m) 缩放上限
+  stance_half_width_min_m: 0.076  # 双脚横向半宽下限 (m, 防止内八字左右脚自碰)
+  stance_half_width_max_m: 0.130  # 双脚横向半宽上限 (m, 防止外八过宽劈叉)
+  min_ankle_lateral_sep_m: 0.115  # IK 求解层左右脚踝最小横向净距 (m)
+  com_x_trim_m: 0.022             # 双脚相对骨盆向后微调偏置 (m, 让质心落稳脚掌中部，防前扑)
+  min_pelvis_z_m: 0.280           # 下蹲时骨盆最低世界高度保护 (m)
+  min_knee_bend_rad: 0.050        # 膝关节最小微屈角 (rad, 约 2.86 deg，防止直腿超伸奇异抖动)
+  joint_limit_margin_ratio: 0.025 # 常规关节 URDF 极限内缩软余量比例 (2.5%)
+  ankle_waist_margin_ratio: 0.065 # 踝横滚(ankle_roll)与腰横滚(waist_roll)内缩软余量比例 (6.5%)
+  ik_step_max_dp_m: 0.080         # 单次 IK 迭代根位移最大步长 (m)
+  ik_step_max_drot_rad: 0.250     # 单次 IK 迭代根旋转最大步长 (rad)
+  ik_step_max_dq_rad: 0.350       # 单次 IK 迭代关节角最大步长 (rad)
+  ik_qd_clip_rad_s: 10.0          # 参考关节角速度裁剪上限 (±rad/s)
+
+# 3. PC 端抗异频顿挫微缓冲、单拍跳变限幅与 PICO/FGP 标定滤波 (PC 前端)
+pc_pacing_and_calibration:
+  paced_max_buffer_ticks: 2                 # 45/50 Hz 异频抗拍频微缓冲深度 (帧, 1 ~ 4)
+  paced_max_dq_rad_per_tick: 0.220          # PC 发往 Q1 每 20ms 单拍最大参考关节跳变 (rad, 0.22 rad ≈ 12.6 deg/拍)
+  paced_coast_decay: 0.35                   # 异频缺帧 1 拍时的速度惯性保持系数 (0.0 ~ 0.8)
+  paced_coast_max_dq_rad: 0.040             # 缺帧惯性插补单拍最大步长 (rad)
+  stream_fresh_timeout_ms: 220.0            # PC 侧判定 PICO/FGP 数据源断流超时阈值 (ms)
+  pico_calib_hold_s: 1.20                   # PICO 开机/按 Y 键立正静止标定所需时长 (s)
+  pico_calib_max_tilt_deg: 30.0             # PICO 允许进入立正标定的最大骨盆倾斜角 (deg)
+  pico_calib_min_pelvis_above_ankle_m: 0.55 # PICO 允许进入立正标定的最小髋踝高度差 (m)
+  pico_calib_max_ankle_z_diff_m: 0.10       # PICO 允许进入立正标定的左右脚高度差上限 (m)
+  fgp_http_timeout_ms: 250.0                # PC 拉取本地 FGP_mocap `/api/smpl` 超时阈值 (ms)
+  fgp_pose_ema_tau_s: 0.075                 # FGP SMPL 骨架位置平滑时间常数 (s)
+  fgp_joint_ema_tau_s: 0.060                # FGP SMPL 关节平滑时间常数 (s)
+  fgp_max_yaw_rate_rad_s: 1.60              # FGP 根部最大偏航转向角速度限幅 (rad/s)
+  fgp_min_ankle_sep_m: 0.26                 # FGP 人体原始空间双踝防交叉最小间距 (m)
+  fgp_max_pelvis_pitch_deg: 12.0            # FGP 630D 特征流骨盆俯仰限幅 (deg)
+  fgp_max_pelvis_roll_deg: 10.0             # FGP 630D 特征流骨盆横滚限幅 (deg)
+  fgp_vel_deadband_lo_m_s: 0.035            # FGP 原地站立防漂移速度死区下限 (m/s)
+  fgp_vel_deadband_hi_m_s: 0.080            # FGP 原地站立防漂移速度死区渐开上限 (m/s)
+  fgp_vel_ema_tau_s: 0.100                  # FGP 根速度平滑时间常数 (s)
+  fgp_vel_max_accel_m_s2: 6.5               # FGP 根速度最大加速度限幅 (m/s^2)
+
+# 4. Q1 板端策略平滑、500 Hz 插值与断线保护 (Q1 板端)
+onboard_policy_and_safety:
+  vel_ema_alpha: 0.80                       # 板端观测角速度(qd/omega) EMA 系数 (0.05 ~ 1.0; 1.0=无滤波, 越小越柔但相位滞后增加)
+  target_ema_alpha: 0.80                    # 板端策略输出目标角 EMA 系数 (0.05 ~ 1.0; YQ-52 推荐 0.80, v5.2 原版为 1.0)
+  max_ramp_steps: 10                        # 50 Hz 策略输出在 500 Hz C++ HAL 中的线性插值步数上限 (1 ~ 10; 10 = 满 20ms 平滑斜坡)
+  cable_unplug_failover_ms: 220.0           # 拔网线或 PC 停发 UDP 超过该时间自动平滑切回板端 stand_hold 稳站 (ms)
+  v52_emergency_ref_tilt_max_deg: 32.0      # v52_e2e 模式下参考根姿态极端防翻兜底倾角上限 (deg, 32 deg ≈ 0.5585 rad)
+
+# 5. P0 硬件安全红线 (只读展示，C++ 500 Hz HAL 硬件级锁死，禁止改大!)
+hardware_p0_readonly:
+  action_clip: 4.0                          # 策略原始动作裁剪区间 [-4.0, +4.0]
+  action_scale: 0.50                        # target_q = default_q + 0.50 * clip(action, -4, 4)
+  hal_500hz_max_step_rad_per_2ms: 0.20      # 500 Hz 每 2ms 电机目标角最大允许单步跳变 (rad)
+  imu_joint_watchdog_ms: 80.0               # IMU 或关节反馈断流 >80ms 立即触发 C++ 零刚度阻尼保护
+  exit_damping_frames: 5                    # q -> x 退场连发 5 帧零刚度纯阻尼 (kp=0, kd=5)

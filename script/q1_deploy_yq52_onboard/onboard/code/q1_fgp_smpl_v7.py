@@ -23,6 +23,7 @@ from morphmimic_v4_runtime_np import (
     decay_v4_snapshot_np,
     parse_fgp_frame,
 )
+from teleop_config import load_teleop_limits
 
 Q1_NOMINAL_PELVIS_Z = 0.4213
 
@@ -314,37 +315,53 @@ class FGPSMPLStreamV7:
         dt: float = 0.02,
         *,
         standing_height_m: float | None = None,
-        outage_grace_ms: float = 220.0,
-        timeout_ms: float = 150.0,
+        outage_grace_ms: float | None = None,
+        timeout_ms: float | None = None,
         enable_tilt_debias: bool = True,
         enable_vel_conditioning: bool = True,
         tilt_ema_tau_s: float = 10.0,
         max_tilt_bias_deg: float = 5.0,
         max_pelvis_bias_deg: float = 6.0,
-        max_pelvis_pitch_deg: float = 12.0,
-        max_pelvis_roll_deg: float = 10.0,
+        max_pelvis_pitch_deg: float | None = None,
+        max_pelvis_roll_deg: float | None = None,
         vel_stance_beta: float = 0.78,
         vel_stance_beta_walk: float = 0.30,
-        vel_deadband_lo_m_s: float = 0.035,
-        vel_deadband_hi_m_s: float = 0.080,
-        vel_ema_tau_s: float = 0.10,
-        vel_max_accel_m_s2: float = 6.5,
+        vel_deadband_lo_m_s: float | None = None,
+        vel_deadband_hi_m_s: float | None = None,
+        vel_ema_tau_s: float | None = None,
+        vel_max_accel_m_s2: float | None = None,
         max_interp_steps: int = 8,
         enable_clock_pll: bool = True,
-        pose_ema_tau_s: float = 0.075,
-        joint_ema_tau_s: float = 0.060,
-        max_yaw_rate_rad_s: float = 1.6,
-        min_ankle_sep_m: float = 0.26,
+        pose_ema_tau_s: float | None = None,
+        joint_ema_tau_s: float | None = None,
+        max_yaw_rate_rad_s: float | None = None,
+        min_ankle_sep_m: float | None = None,
         ankle_sep_soft_m: float = 0.04,
         lazy_v4_ik: bool = False,
-        fgp_foot_lift_boost: bool = False,
-        upright_pitch_guard: bool = False,
-        fgp_auto_debias: bool = False,
+        fgp_foot_lift_boost: bool | None = None,
+        upright_pitch_guard: bool | None = None,
+        fgp_auto_debias: bool | None = None,
+        limits_cfg: dict[str, dict[str, Any]] | None = None,
     ) -> None:
+        cfg = load_teleop_limits() if limits_cfg is None else limits_cfg
+        pc_cfg = cfg["pc_pacing_and_calibration"]
+        eff_outage_ms = float(pc_cfg["stream_fresh_timeout_ms"] if outage_grace_ms is None else outage_grace_ms)
+        eff_timeout_ms = float(pc_cfg["fgp_http_timeout_ms"] if timeout_ms is None else timeout_ms)
+        eff_pel_p_deg = float(pc_cfg["fgp_max_pelvis_pitch_deg"] if max_pelvis_pitch_deg is None else max_pelvis_pitch_deg)
+        eff_pel_r_deg = float(pc_cfg["fgp_max_pelvis_roll_deg"] if max_pelvis_roll_deg is None else max_pelvis_roll_deg)
+        eff_vdb_lo = float(pc_cfg["fgp_vel_deadband_lo_m_s"] if vel_deadband_lo_m_s is None else vel_deadband_lo_m_s)
+        eff_vdb_hi = float(pc_cfg["fgp_vel_deadband_hi_m_s"] if vel_deadband_hi_m_s is None else vel_deadband_hi_m_s)
+        eff_v_tau = float(pc_cfg["fgp_vel_ema_tau_s"] if vel_ema_tau_s is None else vel_ema_tau_s)
+        eff_v_acc = float(pc_cfg["fgp_vel_max_accel_m_s2"] if vel_max_accel_m_s2 is None else vel_max_accel_m_s2)
+        eff_pose_tau = float(pc_cfg["fgp_pose_ema_tau_s"] if pose_ema_tau_s is None else pose_ema_tau_s)
+        eff_joint_tau = float(pc_cfg["fgp_joint_ema_tau_s"] if joint_ema_tau_s is None else joint_ema_tau_s)
+        eff_yaw_rate = float(pc_cfg["fgp_max_yaw_rate_rad_s"] if max_yaw_rate_rad_s is None else max_yaw_rate_rad_s)
+        eff_ank_sep = float(pc_cfg["fgp_min_ankle_sep_m"] if min_ankle_sep_m is None else min_ankle_sep_m)
+
         self.dt = float(dt)
         self.period_ns = round(self.dt * 1e9)
-        self.timeout_ns = int(float(timeout_ms) * 1e6)
-        self.outage_grace_ns = int(float(outage_grace_ms) * 1e6)
+        self.timeout_ns = int(eff_timeout_ms * 1e6)
+        self.outage_grace_ns = int(eff_outage_ms * 1e6)
         self.fixed_height = standing_height_m
         self.height = standing_height_m
         self.enable_tilt_debias = bool(enable_tilt_debias)
@@ -353,20 +370,20 @@ class FGPSMPLStreamV7:
         self.tilt_ema_tau_s = float(tilt_ema_tau_s)
         self.max_tilt_bias_rad = float(np.radians(max_tilt_bias_deg))
         self.max_pelvis_bias_rad = float(np.radians(max_pelvis_bias_deg))
-        self.max_pelvis_pitch_rad = float(np.radians(max_pelvis_pitch_deg))
-        self.max_pelvis_roll_rad = float(np.radians(max_pelvis_roll_deg))
+        self.max_pelvis_pitch_rad = float(np.radians(eff_pel_p_deg))
+        self.max_pelvis_roll_rad = float(np.radians(eff_pel_r_deg))
         self.vel_stance_beta = float(vel_stance_beta)
         self.vel_stance_beta_walk = float(vel_stance_beta_walk)
-        self.vel_deadband_lo = float(vel_deadband_lo_m_s)
-        self.vel_deadband_hi = float(vel_deadband_hi_m_s)
-        self.vel_ema_tau_s = float(vel_ema_tau_s)
-        self.vel_max_accel = float(vel_max_accel_m_s2)
+        self.vel_deadband_lo = eff_vdb_lo
+        self.vel_deadband_hi = eff_vdb_hi
+        self.vel_ema_tau_s = eff_v_tau
+        self.vel_max_accel = eff_v_acc
         self.max_interp_steps = int(max_interp_steps)
         self.enable_clock_pll = bool(enable_clock_pll)
-        self.pose_ema_tau_s = float(pose_ema_tau_s)
-        self.joint_ema_tau_s = float(joint_ema_tau_s)
-        self.max_yaw_rate_rad_s = float(max_yaw_rate_rad_s)
-        self.min_ankle_sep_m = float(min_ankle_sep_m)
+        self.pose_ema_tau_s = eff_pose_tau
+        self.joint_ema_tau_s = eff_joint_tau
+        self.max_yaw_rate_rad_s = eff_yaw_rate
+        self.min_ankle_sep_m = eff_ank_sep
         self.ankle_sep_soft_m = float(ankle_sep_soft_m)
 
         self.identity: tuple[str, int] | None = None
@@ -381,13 +398,12 @@ class FGPSMPLStreamV7:
         self.lazy_v4_ik = bool(lazy_v4_ik)
         self.v4_pipe = MorphMimicTeleopPipelineNP(
             dt=self.dt,
-            delay_frames=9,
             use_ik=True,
-            ik_iters=3,
             lazy_ik=True,
-            fgp_foot_lift_boost=bool(fgp_foot_lift_boost),
-            upright_pitch_guard=bool(upright_pitch_guard),
-            fgp_auto_debias=bool(fgp_auto_debias),
+            fgp_foot_lift_boost=fgp_foot_lift_boost,
+            upright_pitch_guard=upright_pitch_guard,
+            fgp_auto_debias=fgp_auto_debias,
+            limits_cfg=cfg,
         )
         self._last_v4_snap: V4PreviewSnapshot | None = None
         self._last_v4_root_R: np.ndarray | None = None

@@ -22,6 +22,7 @@ from typing import Any
 import numpy as np
 
 from q1_ik_pure_np import DEFAULT_KIN_JSON, PureNumpyQ1IK, _so3_exp, _so3_log
+from teleop_config import load_teleop_limits
 
 NUM_J = 22
 OBS72_DIM = 72
@@ -234,9 +235,10 @@ def _upright_pelvis_torso_from_skeleton(
     R_tor_al: np.ndarray,
     leg_scale: float = 0.49,
     *,
-    upright_pitch_guard: bool = True,
+    upright_pitch_guard: bool = False,
     spine_pitch_zero: float | None = None,
     spine_roll_zero: float = 0.0,
+    tp_cfg: dict[str, Any] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Compute drift-free pelvis & torso orientations with optional online FGP standing auto-debias."""
     Ry_pel = yaw_mat_np(R_pel_al).astype(np.float64)
@@ -277,12 +279,26 @@ def _upright_pelvis_torso_from_skeleton(
         pel_pitch = float(np.clip(0.32 * tor_pitch + math.radians(1.1), math.radians(-2.0), math.radians(max_pp_deg)))
         pel_roll = float(np.clip(0.30 * tor_roll, math.radians(-6.0), math.radians(6.0)))
     else:
-        sp_pitch = raw_p + math.radians(6.0)
+        tc = tp_cfg or {}
+        sp_off = float(tc.get("spine_pitch_offset_deg", 6.0))
+        tp_gain = float(tc.get("torso_pitch_gain", 0.75))
+        tp_min = float(tc.get("torso_pitch_min_deg", -3.5))
+        tp_max = float(tc.get("torso_pitch_max_deg", 22.0))
+        tr_gain = float(tc.get("torso_roll_gain", 0.75))
+        tr_max = float(tc.get("torso_roll_max_deg", 12.0))
+        pp_gain = float(tc.get("pelvis_pitch_gain", 0.30))
+        pp_bias = float(tc.get("pelvis_pitch_bias_deg", 1.2))
+        pp_min = float(tc.get("pelvis_pitch_min_deg", -2.0))
+        pp_max = float(tc.get("pelvis_pitch_max_deg", 8.5))
+        pr_gain = float(tc.get("pelvis_roll_gain", 0.30))
+        pr_max = float(tc.get("pelvis_roll_max_deg", 6.0))
+
+        sp_pitch = raw_p + math.radians(sp_off)
         sp_roll = raw_r
-        tor_pitch = float(np.clip(0.75 * sp_pitch, math.radians(-3.5), math.radians(22.0)))
-        tor_roll = float(np.clip(0.75 * sp_roll, math.radians(-12.0), math.radians(12.0)))
-        pel_pitch = float(np.clip(0.30 * tor_pitch + math.radians(1.2), math.radians(-2.0), math.radians(8.5)))
-        pel_roll = float(np.clip(0.30 * tor_roll, math.radians(-6.0), math.radians(6.0)))
+        tor_pitch = float(np.clip(tp_gain * sp_pitch, math.radians(tp_min), math.radians(tp_max)))
+        tor_roll = float(np.clip(tr_gain * sp_roll, math.radians(-tr_max), math.radians(tr_max)))
+        pel_pitch = float(np.clip(pp_gain * tor_pitch + math.radians(pp_bias), math.radians(pp_min), math.radians(pp_max)))
+        pel_roll = float(np.clip(pr_gain * tor_roll, math.radians(-pr_max), math.radians(pr_max)))
     return Ry_pel @ _pitch_roll_mat(pel_pitch, pel_roll), Ry_tor @ _pitch_roll_mat(tor_pitch, tor_roll)
 
 
@@ -371,6 +387,8 @@ def uniform_q1_fk_14(
     fgp_foot_lift_boost: bool = False,
     foot_x_zero: float = 0.0,
     com_x_trim_m: float = 0.022,
+    stance_half_width_min_m: float = 0.076,
+    stance_half_width_max_m: float = 0.130,
 ) -> np.ndarray:
     """Exact v5.2 biomechanical Q1 retargeting + optional FGP Foot-X auto-centering & gentle lift boost."""
     b = np.asarray(raw_b14, dtype=np.float64)
@@ -415,7 +433,7 @@ def uniform_q1_fk_14(
 
     # 1) Natural stance width & anti-collision clamp
     y_mid = 0.5 * (pl_h[1] + pr_h[1])
-    y_half = float(np.clip(0.5 * (pl_h[1] - pr_h[1]), 0.076, 0.130))
+    y_half = float(np.clip(0.5 * (pl_h[1] - pr_h[1]), float(stance_half_width_min_m), float(stance_half_width_max_m)))
     pl_h[1] = y_mid + y_half
     pr_h[1] = y_mid - y_half
 
@@ -550,28 +568,46 @@ class MorphMimicTeleopPipelineNP:
         self,
         *,
         dt: float = 0.02,
-        delay_frames: int = 9,
+        delay_frames: int | None = None,
         use_ik: bool = True,
-        ik_iters: int = 3,
+        ik_iters: int | None = None,
         lazy_ik: bool = False,
         kin_json: Path = DEFAULT_KIN_JSON,
-        fgp_foot_lift_boost: bool = False,
-        upright_pitch_guard: bool = True,
-        fgp_auto_debias: bool = False,
+        fgp_foot_lift_boost: bool | None = None,
+        upright_pitch_guard: bool | None = None,
+        fgp_auto_debias: bool | None = None,
+        limits_cfg: dict[str, dict[str, Any]] | None = None,
     ) -> None:
+        cfg = load_teleop_limits() if limits_cfg is None else limits_cfg
+        self.tp_cfg = dict(cfg["torso_pelvis_orientation"])
+        self.rk_cfg = dict(cfg["retargeting_and_ik"])
         self.dt = float(dt)
-        self.delay_frames = int(delay_frames)
+        self.delay_frames = int(self.rk_cfg["delay_frames"] if delay_frames is None else delay_frames)
         self.use_ik = bool(use_ik)
         self.lazy_ik = bool(lazy_ik)
-        self.fgp_foot_lift_boost = bool(fgp_foot_lift_boost)
-        self.upright_pitch_guard = bool(upright_pitch_guard)
-        self.fgp_auto_debias = bool(fgp_auto_debias)
+        self.fgp_foot_lift_boost = bool(
+            self.tp_cfg["fgp_foot_lift_boost"] if fgp_foot_lift_boost is None else fgp_foot_lift_boost
+        )
+        self.upright_pitch_guard = bool(
+            self.tp_cfg["upright_pitch_guard"] if upright_pitch_guard is None else upright_pitch_guard
+        )
+        self.fgp_auto_debias = bool(
+            self.tp_cfg["fgp_auto_debias"] if fgp_auto_debias is None else fgp_auto_debias
+        )
+        self.leg_scale_min = float(self.rk_cfg["leg_scale_min"])
+        self.leg_scale_max = float(self.rk_cfg["leg_scale_max"])
+        self.stance_half_width_min_m = float(self.rk_cfg["stance_half_width_min_m"])
+        self.stance_half_width_max_m = float(self.rk_cfg["stance_half_width_max_m"])
+        self.com_x_trim_m = float(self.rk_cfg["com_x_trim_m"])
+        self.ik_qd_clip = float(self.rk_cfg["ik_qd_clip_rad_s"])
         self._fgp_spine_pitch_zero: float = math.radians(-4.5)
         self._fgp_spine_roll_zero: float = 0.0
         self._fgp_foot_x_zero: float = 0.0
         self._fgp_debias_init: bool = False
         self._fgp_debias_last_t: float | None = None
-        self.ik = PureNumpyQ1IK(kin_json=kin_json, n_iters=ik_iters) if self.use_ik else None
+        eff_ik_iters = int(self.rk_cfg["ik_iters"] if ik_iters is None else ik_iters)
+        ik_cfg_eff = dict(self.rk_cfg, ik_iters=eff_ik_iters)
+        self.ik = PureNumpyQ1IK(kin_json=kin_json, n_iters=eff_ik_iters, ik_cfg=ik_cfg_eff) if self.use_ik else None
 
         self._calibrated = False
         self._scale_xy = 0.525
@@ -609,7 +645,7 @@ class MorphMimicTeleopPipelineNP:
         l_leg: float,
         robot_yaw_rad: float = 0.0,
     ) -> None:
-        self._scale_xy = float(np.clip(Q1_LEG_TOTAL / max(l_leg, 0.40), 0.38, 0.68))
+        self._scale_xy = float(np.clip(Q1_LEG_TOTAL / max(l_leg, 0.40), self.leg_scale_min, self.leg_scale_max))
         self._pel_tilt_bias = _extract_pitch_roll_mat(R_pel_raw)
         self._tor_tilt_bias = _extract_pitch_roll_mat(R_tor_raw)
         yaw_h = math.atan2(float(R_pel_raw[1, 0]), float(R_pel_raw[0, 0]))
@@ -647,7 +683,7 @@ class MorphMimicTeleopPipelineNP:
                 self.ik.reset()
         elif 0.55 <= l_leg <= 1.15:
             # Gently track true human leg length even if frame-0 was a bent/desk pose
-            tgt_sc = float(np.clip(Q1_LEG_TOTAL / l_leg, 0.38, 0.68))
+            tgt_sc = float(np.clip(Q1_LEG_TOTAL / l_leg, self.leg_scale_min, self.leg_scale_max))
             self._scale_xy = 0.98 * self._scale_xy + 0.02 * tgt_sc
 
         b_rot = (raw_b14 - raw_b14[0:1]) @ self._yaw_align.T
@@ -695,12 +731,14 @@ class MorphMimicTeleopPipelineNP:
                 upright_pitch_guard=self.upright_pitch_guard,
                 spine_pitch_zero=self._fgp_spine_pitch_zero,
                 spine_roll_zero=self._fgp_spine_roll_zero,
+                tp_cfg=self.tp_cfg,
             )
         else:
             R_pel, R_tor = _upright_pelvis_torso_from_skeleton(
                 b_rot, R_pel_al, R_tor_al,
                 leg_scale=self._scale_xy,
                 upright_pitch_guard=self.upright_pitch_guard,
+                tp_cfg=self.tp_cfg,
             )
         pel_dxy_raw = raw_b14[0, :2] - self._origin_xy_raw
         pel_xy_q1 = (self._yaw_align[:2, :2] @ pel_dxy_raw) * self._scale_xy
@@ -709,7 +747,9 @@ class MorphMimicTeleopPipelineNP:
             leg_scale=self._scale_xy,
             fgp_foot_lift_boost=self.fgp_foot_lift_boost,
             foot_x_zero=(self._fgp_foot_x_zero if self.fgp_auto_debias else 0.0),
-            com_x_trim_m=(0.016 if self.fgp_auto_debias else 0.022),
+            com_x_trim_m=(0.016 if self.fgp_auto_debias else self.com_x_trim_m),
+            stance_half_width_min_m=self.stance_half_width_min_m,
+            stance_half_width_max_m=self.stance_half_width_max_m,
         )
 
         if self._raw_buf and t_s <= self._raw_buf[-1][0]:
@@ -730,7 +770,7 @@ class MorphMimicTeleopPipelineNP:
                 if self._prev_ik_q is None:
                     ik_qd = np.zeros(NUM_J, dtype=np.float32)
                 else:
-                    ik_qd = np.clip((ik_q - self._prev_ik_q) / self.dt, -10.0, 10.0).astype(np.float32)
+                    ik_qd = np.clip((ik_q - self._prev_ik_q) / self.dt, -self.ik_qd_clip, self.ik_qd_clip).astype(np.float32)
                 self._prev_ik_q = ik_q.copy()
 
             tf = TimelineFrameNP(
@@ -800,7 +840,7 @@ class MorphMimicTeleopPipelineNP:
                 if self._prev_ik_q is None:
                     ik_qd = np.zeros(NUM_J, dtype=np.float32)
                 else:
-                    ik_qd = np.clip((ik_q - self._prev_ik_q) / self.dt, -10.0, 10.0).astype(np.float32)
+                    ik_qd = np.clip((ik_q - self._prev_ik_q) / self.dt, -self.ik_qd_clip, self.ik_qd_clip).astype(np.float32)
                 self._prev_ik_q = ik_q.copy()
                 fr.ik_p, fr.ik_R, fr.ik_q, fr.ik_qd = ik_p, ik_R, ik_q, ik_qd
         win = win_ext[1:] if smooth else win_ext

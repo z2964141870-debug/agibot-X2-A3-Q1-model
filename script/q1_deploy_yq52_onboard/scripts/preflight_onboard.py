@@ -75,6 +75,7 @@ def run_gate1() -> dict:
     b14_bow = b14_stand.copy()
     for ui in range(7, 14):
         b14_bow[ui] = b14_stand[0] + Ry_bow @ (b14_stand[ui] - b14_stand[0])
+    default_bow_deg = {}
     for label, pipe_test in (("PICO_v52", pico_v52.pipe), ("FGP_v52", fgp_v52.stream.v4_pipe)):
         pipe_test.push_raw(0.0, b14_stand, I3, I3, 0.84, recalibrate=True)
         em = []
@@ -83,6 +84,70 @@ def run_gate1() -> dict:
         require(bool(em) and em[-1].ik_R is not None, f"{label} bow test failed to emit IK frame")
         bow_pitch_deg = math.degrees(math.asin(np.clip(-float(em[-1].ik_R[2, 0]), -1.0, 1.0)))
         require(bow_pitch_deg >= 15.0, f"{label} straight-leg 45deg bow pitch clamped too low: {bow_pitch_deg:.2f} deg (<15.0 deg)")
+        default_bow_deg[label] = bow_pitch_deg
+
+    # Live YAML config contract: PyYAML == zero-dep fallback, live edit changes IK bow & onboard EMA, typo/P0 blocked!
+    import teleop_config as tc
+    from q1_onboard_yq52_bridge import parse_args as parse_bridge_args
+
+    yaml_text = tc.DEFAULT_LIMITS_YAML.read_text(encoding="utf-8")
+    require(tc.load_teleop_limits() == tc.DEFAULT_TELEOP_LIMITS, "teleop_limits.yaml diverged from DEFAULT_TELEOP_LIMITS")
+    require(tc._fallback_yaml_load(yaml_text) == tc.DEFAULT_TELEOP_LIMITS, "Built-in zero-dep YAML parser parity failed")
+
+    with tempfile.TemporaryDirectory() as tmp_cfg_d:
+        custom_yaml = Path(tmp_cfg_d) / "custom_limits.yaml"
+        custom_yaml.write_text(
+            "torso_pelvis_orientation:\n"
+            "  torso_pitch_max_deg: 32.0\n"
+            "  torso_pitch_gain: 0.90\n"
+            "  pelvis_pitch_max_deg: 15.0\n"
+            "  pelvis_pitch_gain: 0.42\n"
+            "pc_pacing_and_calibration:\n"
+            "  paced_max_dq_rad_per_tick: 0.16\n"
+            "onboard_policy_and_safety:\n"
+            "  vel_ema_alpha: 0.65\n"
+            "  target_ema_alpha: 0.72\n"
+            "  max_ramp_steps: 7\n"
+            "  cable_unplug_failover_ms: 185.0\n",
+            encoding="utf-8",
+        )
+        custom_cfg = tc.load_teleop_limits(custom_yaml)
+        pico_deeper = PicoV52Input(limits_cfg=custom_cfg)
+        require(abs(pico_deeper.emitter.max_dq_rad - 0.16) < 1e-6, "YAML paced_max_dq_rad_per_tick override ignored")
+        pico_deeper.pipe.push_raw(0.0, b14_stand, I3, I3, 0.84, recalibrate=True)
+        for k in range(1, 20):
+            em_d = pico_deeper.pipe.push_raw(k * 0.02, b14_bow, I3, Ry_bow, 0.84, recalibrate=False)
+        deep_bow_deg = math.degrees(math.asin(np.clip(-float(em_d[-1].ik_R[2, 0]), -1.0, 1.0)))
+        require(
+            deep_bow_deg >= default_bow_deg["PICO_v52"] + 4.5,
+            f"Editing teleop_limits.yaml failed to increase waist bow ({default_bow_deg['PICO_v52']:.2f} -> {deep_bow_deg:.2f} deg)",
+        )
+        b_args = parse_bridge_args(["--config", str(custom_yaml)])
+        require(
+            abs(b_args.vel_ema_alpha - 0.65) < 1e-6
+            and abs(b_args.target_ema_alpha - 0.72) < 1e-6
+            and b_args.max_ramp_steps == 7
+            and abs(b_args.stale_s - 0.185) < 1e-6,
+            "Onboard bridge failed to apply teleop_limits.yaml values",
+        )
+
+        bad_typo = Path(tmp_cfg_d) / "bad_typo.yaml"
+        bad_typo.write_text("torso_pelvis_orientation:\n  torso_pitch_max_degg: 30.0\n", encoding="utf-8")
+        typo_caught = False
+        try:
+            tc.load_teleop_limits(bad_typo)
+        except KeyError:
+            typo_caught = True
+        require(typo_caught, "Unknown typo key in teleop_limits.yaml was NOT caught!")
+
+        bad_p0 = Path(tmp_cfg_d) / "bad_p0.yaml"
+        bad_p0.write_text("hardware_p0_readonly:\n  hal_500hz_max_step_rad_per_2ms: 0.50\n", encoding="utf-8")
+        p0_caught = False
+        try:
+            tc.load_teleop_limits(bad_p0)
+        except ValueError:
+            p0_caught = True
+        require(p0_caught, "Mutation of hardware_p0_readonly was NOT blocked!")
 
     model_checks = {}
     rng = np.random.default_rng(1)

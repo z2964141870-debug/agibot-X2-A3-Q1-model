@@ -43,6 +43,7 @@ if str(ONBOARD_CODE) not in sys.path:
 import morphmimic_v4_runtime_np as v52  # noqa: E402
 from q1_fgp_smpl_v7 import FGPSMPLStreamV7  # noqa: E402
 import yq52_pure_np_frontend as fe  # noqa: E402
+from teleop_config import DEFAULT_LIMITS_YAML, load_teleop_limits  # noqa: E402
 from yq52_wire_proto import pack_buttons_mask, pack_pose_frame  # noqa: E402
 
 
@@ -57,11 +58,20 @@ def _orth_mean_so3(mats: list[np.ndarray]) -> np.ndarray:
 class _PacedPoseEmitter:
     """Bounded 2-frame 50 Hz micro-buffer + per-tick IK slew guard eliminating 30/45 Hz vs 50 Hz beat stutter."""
 
-    def __init__(self, *, max_buffer_ticks: int = 2, max_dq_rad: float = 0.22) -> None:
+    def __init__(
+        self,
+        *,
+        max_buffer_ticks: int = 2,
+        max_dq_rad: float = 0.22,
+        coast_decay: float = 0.35,
+        coast_max_dq_rad: float = 0.04,
+    ) -> None:
         self._fk_model = fe.STAND_FK_MODEL if hasattr(fe, "STAND_FK_MODEL") else fe.Q1FeasibleProjector()
         self._diag_tmpl = fe.STAND_POSE_Q1.diag
         self.max_buffer_ticks = max(1, int(max_buffer_ticks))
         self.max_dq_rad = float(max_dq_rad)
+        self.coast_decay = float(coast_decay)
+        self.coast_max_dq_rad = float(coast_max_dq_rad)
         self.queue: deque[v52.TimelineFrameNP] = deque(maxlen=8)
         self.prev_q: np.ndarray | None = None
         self.prev_dq: np.ndarray = np.zeros(22, dtype=np.float32)
@@ -102,8 +112,8 @@ class _PacedPoseEmitter:
 
         # 1-tick beat gap (e.g. 45 Hz vs 50 Hz): gently coast half-step instead of dead-freeze + double-jump
         if self.last_pose is not None and self.prev_q is not None:
-            coast_dq = np.clip(0.35 * self.prev_dq, -0.04, 0.04).astype(np.float32)
-            self.prev_dq *= 0.35
+            coast_dq = np.clip(self.coast_decay * self.prev_dq, -self.coast_max_dq_rad, self.coast_max_dq_rad).astype(np.float32)
+            self.prev_dq *= self.coast_decay
             if float(np.max(np.abs(coast_dq))) > 1e-5:
                 q32 = np.clip(self.prev_q + coast_dq, fe.Q_LO_NP, fe.Q_HI_NP).astype(np.float32)
                 self.prev_q = q32.copy()
@@ -134,18 +144,37 @@ class _PacedPoseEmitter:
 class PicoV52Input:
     """100% original pure v5.2 MorphMimicTeleopPipelineNP + PureNumpyQ1IK frontend with anti-stutter pacing."""
 
-    def __init__(self, *, ik_iters: int = 3, upright_pitch_guard: bool = False) -> None:
+    def __init__(
+        self,
+        *,
+        ik_iters: int | None = None,
+        upright_pitch_guard: bool | None = None,
+        limits_cfg: dict | None = None,
+    ) -> None:
+        cfg = load_teleop_limits() if limits_cfg is None else limits_cfg
+        pc_cfg = cfg["pc_pacing_and_calibration"]
+        self.fresh_s = float(pc_cfg["stream_fresh_timeout_ms"]) * 1e-3
+        self.calib_hold_s = float(pc_cfg["pico_calib_hold_s"])
+        self.calib_max_tilt_deg = float(pc_cfg["pico_calib_max_tilt_deg"])
+        self.calib_min_pelvis_z_m = float(pc_cfg["pico_calib_min_pelvis_above_ankle_m"])
+        self.calib_max_ank_dz_m = float(pc_cfg["pico_calib_max_ankle_z_diff_m"])
+
         self.pipe = v52.MorphMimicTeleopPipelineNP(
             dt=0.02,
-            delay_frames=9,
             use_ik=True,
             ik_iters=ik_iters,
             lazy_ik=False,
             fgp_foot_lift_boost=False,
-            upright_pitch_guard=bool(upright_pitch_guard),
+            upright_pitch_guard=upright_pitch_guard,
             fgp_auto_debias=False,
+            limits_cfg=cfg,
         )
-        self.emitter = _PacedPoseEmitter(max_buffer_ticks=2, max_dq_rad=0.22)
+        self.emitter = _PacedPoseEmitter(
+            max_buffer_ticks=int(pc_cfg["paced_max_buffer_ticks"]),
+            max_dq_rad=float(pc_cfg["paced_max_dq_rad_per_tick"]),
+            coast_decay=float(pc_cfg["paced_coast_decay"]),
+            coast_max_dq_rad=float(pc_cfg["paced_coast_max_dq_rad"]),
+        )
         self.calibrated = False
         self.neutral_since: float | None = None
         self.neutral_buf: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]] = []
@@ -155,7 +184,7 @@ class PicoV52Input:
     def fresh(self, now: float) -> bool:
         age = now - self.last_valid
         # Allow small negative skew when SDK C++ callback timestamps arrive just after main() reads now
-        return -0.10 <= age < 0.220
+        return -0.10 <= age < self.fresh_s
 
     def ingest(self, row: dict, now: float) -> bool:
         b = row.get("body_joints_24_7")
@@ -175,9 +204,9 @@ class PicoV52Input:
 
         ank_z = rb14[[3, 6], 2]
         upright = (
-            float(Rp[2, 2]) >= math.cos(math.radians(30.0))
-            and float(rb14[0, 2] - ank_z.mean()) >= 0.55
-            and float(np.ptp(ank_z)) <= 0.10
+            float(Rp[2, 2]) >= math.cos(math.radians(self.calib_max_tilt_deg))
+            and float(rb14[0, 2] - ank_z.mean()) >= self.calib_min_pelvis_z_m
+            and float(np.ptp(ank_z)) <= self.calib_max_ank_dz_m
         )
         if not upright:
             self.neutral_since = None
@@ -200,7 +229,7 @@ class PicoV52Input:
             self.anchor = pts5
         self.neutral_buf.append((rb14, Rp, Rt, ll))
 
-        if now >= self.neutral_since + 1.2:
+        if now >= self.neutral_since + self.calib_hold_s:
             rb14_m = np.mean([x[0] for x in self.neutral_buf], axis=0)
             Rp_m = _orth_mean_so3([x[1] for x in self.neutral_buf])
             Rt_m = _orth_mean_so3([x[2] for x in self.neutral_buf])
@@ -228,11 +257,17 @@ class FGPV52Input:
         url: str,
         *,
         poll_period_s: float = 0.008,
-        fresh_ms: float = 220.0,
-        upright_pitch_guard: bool = False,
-        fgp_auto_debias: bool = False,
-        fgp_foot_lift_boost: bool = False,
+        fresh_ms: float | None = None,
+        upright_pitch_guard: bool | None = None,
+        fgp_auto_debias: bool | None = None,
+        fgp_foot_lift_boost: bool | None = None,
+        limits_cfg: dict | None = None,
     ) -> None:
+        cfg = load_teleop_limits() if limits_cfg is None else limits_cfg
+        pc_cfg = cfg["pc_pacing_and_calibration"]
+        eff_fresh_ms = float(pc_cfg["stream_fresh_timeout_ms"] if fresh_ms is None else fresh_ms)
+        eff_timeout_ms = max(float(pc_cfg["fgp_http_timeout_ms"]), eff_fresh_ms + 30.0)
+
         parsed = urlparse(url.rstrip("/") + "/api/smpl")
         self.url = parsed.geturl()
         self._scheme = parsed.scheme
@@ -240,20 +275,26 @@ class FGPV52Input:
         self._port = parsed.port or (443 if self._scheme == "https" else 80)
         self._path = parsed.path or "/api/smpl"
         self.poll_period_s = float(poll_period_s)
-        self.fresh_s = float(fresh_ms) * 1e-3
+        self.fresh_s = eff_fresh_ms * 1e-3
 
         self.stream = FGPSMPLStreamV7(
             0.02,
-            outage_grace_ms=fresh_ms,
-            timeout_ms=max(250.0, float(fresh_ms) + 30.0),
+            outage_grace_ms=eff_fresh_ms,
+            timeout_ms=eff_timeout_ms,
             lazy_v4_ik=False,
             fgp_foot_lift_boost=fgp_foot_lift_boost,
             upright_pitch_guard=upright_pitch_guard,
             fgp_auto_debias=fgp_auto_debias,
+            limits_cfg=cfg,
         )
         # Ensure v4_pipe solves IK eagerly on every emitted 50 Hz frame
         self.stream.v4_pipe.lazy_ik = False
-        self.emitter = _PacedPoseEmitter(max_buffer_ticks=2, max_dq_rad=0.22)
+        self.emitter = _PacedPoseEmitter(
+            max_buffer_ticks=int(pc_cfg["paced_max_buffer_ticks"]),
+            max_dq_rad=float(pc_cfg["paced_max_dq_rad_per_tick"]),
+            coast_decay=float(pc_cfg["paced_coast_decay"]),
+            coast_max_dq_rad=float(pc_cfg["paced_coast_max_dq_rad"]),
+        )
 
         self._lock = threading.Lock()
         self._stop = threading.Event()
@@ -534,8 +575,10 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--no-fgp", action="store_true", help="Disable FGP HTTP polling")
     ap.add_argument("--pico-neck-hmd", choices=("auto", "always", "never"), default="auto",
                     help="Neck-hung headset compensation for yq52 frontend (default auto)")
+    ap.add_argument("--config", type=Path, default=DEFAULT_LIMITS_YAML,
+                    help=f"Teleop limits YAML config (default {DEFAULT_LIMITS_YAML})")
     ap.add_argument("--pitch-guard", action="store_true",
-                    help="Optional eng6 upright pitch clamp (default False = pure v5.2 full waist bow)")
+                    help="Optional eng6 upright pitch clamp override (default from teleop_limits.yaml)")
     ap.add_argument("--mock-jsonl", type=Path, help="Recorded pico_tracker.jsonl for --source mock")
     ap.add_argument("--mock-inject-a-at", type=float, default=2.0, help="Seconds in mock mode to pulse A button")
     ap.add_argument("--q1-ip", default="10.1.1.100")
@@ -562,9 +605,15 @@ def main(argv=None) -> int:
     addr = (args.q1_ip, args.port)
     period_ns = round(1e9 / args.hz)
 
+    limits_cfg = load_teleop_limits(args.config)
+    tp_cfg = limits_cfg["torso_pelvis_orientation"]
+    pc_cfg = limits_cfg["pc_pacing_and_calibration"]
+    guard_override = True if args.pitch_guard else None
+    eff_guard = bool(True if guard_override else tp_cfg["upright_pitch_guard"])
+
     def make_pico_input():
         if args.frontend == "v52":
-            return PicoV52Input(ik_iters=3, upright_pitch_guard=args.pitch_guard)
+            return PicoV52Input(upright_pitch_guard=guard_override, limits_cfg=limits_cfg)
         return fe.PicoInput(pico_neck_hmd=args.pico_neck_hmd)
 
     try:
@@ -577,7 +626,10 @@ def main(argv=None) -> int:
         git_rev = "untracked"
     print(
         f"[PC-FE VERSION] git=Q1@{git_rev} | frontend={args.frontend}_pure | "
-        f"pitch_guard={args.pitch_guard} | fgp_auto_debias=False | paced_2tick=True",
+        f"pitch_guard={eff_guard} | fgp_auto_debias={tp_cfg['fgp_auto_debias']} | "
+        f"torso_pitch=[{tp_cfg['torso_pitch_min_deg']:g},{tp_cfg['torso_pitch_max_deg']:g}]deg | "
+        f"pelvis_pitch=[{tp_cfg['pelvis_pitch_min_deg']:g},{tp_cfg['pelvis_pitch_max_deg']:g}]deg | "
+        f"max_dq={pc_cfg['paced_max_dq_rad_per_tick']:g}rad/tick | config={Path(args.config).resolve()}",
         flush=True,
     )
 
@@ -614,7 +666,7 @@ def main(argv=None) -> int:
 
     fgp_input: FGPV52Input | None = None
     if not args.no_fgp and args.fgp_url:
-        fgp_input = FGPV52Input(args.fgp_url, upright_pitch_guard=args.pitch_guard, fgp_auto_debias=False)
+        fgp_input = FGPV52Input(args.fgp_url, upright_pitch_guard=guard_override, limits_cfg=limits_cfg)
         fgp_input.start()
         print(f"[PC-FE] Serial FGP HTTP poller active ({fgp_input.url}) | Web T-pose UI: {args.fgp_url.rstrip('/')}/viewer", flush=True)
 

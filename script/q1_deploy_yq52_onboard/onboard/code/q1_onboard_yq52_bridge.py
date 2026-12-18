@@ -33,6 +33,7 @@ import numpy as np
 from q1_kinematics_np import quat_xyzw_to_mat
 from q1_onboard_policy import Feedback, Policy, configure_policy_rt, prefer_performance_cores
 from q1_runtime_recorder import Q1RuntimeRecorder
+from teleop_config import DEFAULT_LIMITS_YAML, load_teleop_limits
 from yq52_pure_np_frontend import (
     Q1_JOINT_NAMES, KP_NP, KD_NP, EFF_NP, STATIC_LO_NP, STATIC_HI_NP,
 )
@@ -83,12 +84,17 @@ def resolve_model(model_alias: str | None, onnx_path: Path | None) -> tuple[str,
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--config", type=Path, default=DEFAULT_LIMITS_YAML,
+                        help=f"Teleop limits YAML config (default {DEFAULT_LIMITS_YAML})")
     parser.add_argument("--model", default=None, help="Model alias from models/registry.json (default active)")
     parser.add_argument("--onnx", type=Path, default=None, help="Explicit ONNX path (must match registry sha256)")
     parser.add_argument("--threads", type=int, default=None, help="ORT intra_op threads (default 1)")
-    parser.add_argument("--vel-ema-alpha", type=float, default=0.80)
-    parser.add_argument("--target-ema-alpha", type=float, default=0.80)
-    parser.add_argument("--max-ramp-steps", type=int, default=10, help="500 Hz ramp cap (1..10)")
+    parser.add_argument("--vel-ema-alpha", type=float, default=None,
+                        help="Override onboard_policy_and_safety.vel_ema_alpha from teleop_limits.yaml")
+    parser.add_argument("--target-ema-alpha", type=float, default=None,
+                        help="Override onboard_policy_and_safety.target_ema_alpha from teleop_limits.yaml")
+    parser.add_argument("--max-ramp-steps", type=int, default=None,
+                        help="Override onboard_policy_and_safety.max_ramp_steps (1..10) from teleop_limits.yaml")
     parser.add_argument("--readonly", action="store_true", help="Run inference with no HAL command publisher")
     parser.add_argument("--stand-start", action="store_true", help="Prepare a standing reference from HAL feedback")
     parser.add_argument("--duration", type=float, help="Positive seconds, ONLY allowed with --readonly")
@@ -106,6 +112,19 @@ def parse_args(argv=None):
         parser.error("--duration requires --readonly and a finite positive value")
     if not 1 <= args.pico_udp_port <= 65535:
         parser.error("UDP port must be 1..65535")
+    try:
+        args.teleop_limits = load_teleop_limits(args.config)
+    except Exception as exc:
+        parser.error(str(exc))
+    ob_cfg = args.teleop_limits["onboard_policy_and_safety"]
+    if args.vel_ema_alpha is None:
+        args.vel_ema_alpha = float(ob_cfg["vel_ema_alpha"])
+    if args.target_ema_alpha is None:
+        args.target_ema_alpha = float(ob_cfg["target_ema_alpha"])
+    if args.max_ramp_steps is None:
+        args.max_ramp_steps = int(ob_cfg["max_ramp_steps"])
+    args.stale_s = float(ob_cfg["cable_unplug_failover_ms"]) * 1e-3
+    args.v52_max_tilt_rad = math.radians(float(ob_cfg["v52_emergency_ref_tilt_max_deg"]))
     if not (0.0 < args.vel_ema_alpha <= 1.0 and 0.0 < args.target_ema_alpha <= 1.0):
         parser.error("EMA alphas must be in (0, 1]")
     args.max_ramp_steps = max(1, min(10, args.max_ramp_steps))
@@ -151,7 +170,8 @@ def project_command(target, fb, previous):
 class RemotePoseReceiver:
     """Tracks freshness, calibration flag, and latest projected reference from PC UDP frames."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, stale_s: float = PICO_STALE_S) -> None:
+        self.stale_s = float(stale_s)
         self.last_pose = None
         self.calibrated = False
         self.last_valid_pose_s = -math.inf
@@ -164,7 +184,7 @@ class RemotePoseReceiver:
         self.last_valid_pose_s = -math.inf
 
     def fresh(self, now: float) -> bool:
-        return self.last_pose is not None and now < self.last_valid_pose_s + PICO_STALE_S
+        return self.last_pose is not None and now < self.last_valid_pose_s + self.stale_s
 
     def sample(self, now: float):
         if not self.fresh(now) or not self.calibrated:
@@ -178,16 +198,19 @@ class Runtime:
     def __init__(self, *, onnx: Path, stand_start=False, com_support_guard=False,
                  threads=None, recorder=None, publish=None, readonly=False,
                  external_hal=False, log=print, vel_ema_alpha: float = 0.80,
-                 target_ema_alpha: float = 0.80, max_ramp_steps: int = 10):
+                 target_ema_alpha: float = 0.80, max_ramp_steps: int = 10,
+                 stale_s: float = PICO_STALE_S, v52_max_tilt_rad: float = 0.5585):
+        self.stale_s = float(stale_s)
         self.policy = Policy(onnx, stand_start, com_support_guard, threads=threads,
-                             vel_ema_alpha=vel_ema_alpha, target_ema_alpha=target_ema_alpha)
+                             vel_ema_alpha=vel_ema_alpha, target_ema_alpha=target_ema_alpha,
+                             v52_max_tilt_rad=v52_max_tilt_rad)
         self.max_ramp_steps = max(1, min(10, max_ramp_steps))
         self.recorder, self.publish = recorder, publish
         self.readonly, self.external_hal, self.log = readonly, external_hal, log
         if not readonly and not external_hal and publish is None:
             raise ValueError("Active controller requires a command sink")
-        self.pico = RemotePoseReceiver()
-        self.fgp = RemotePoseReceiver()
+        self.pico = RemotePoseReceiver(stale_s=self.stale_s)
+        self.fgp = RemotePoseReceiver(stale_s=self.stale_s)
         self.mode = STAND
         self.last_switch = -math.inf
         self.exit_until = -math.inf
@@ -251,7 +274,7 @@ class Runtime:
                 reason = "exit armed"
             elif self.standing_up or not self.policy_ticks:
                 reason = "standing startup unfinished"
-            elif now - self.fgp.last_rx_s >= PICO_STALE_S:
+            elif now - self.fgp.last_rx_s >= self.stale_s:
                 reason = "PC FGP link stale"
             elif not self.fgp.calibrated:
                 reason = "FGP suit waiting T-pose tracking (http://127.0.0.1:8090/viewer)"
@@ -272,7 +295,7 @@ class Runtime:
                 reason = "exit armed"
             elif self.standing_up or not self.policy_ticks:
                 reason = "standing startup unfinished"
-            elif now - self.pico.last_rx_s >= PICO_STALE_S:
+            elif now - self.pico.last_rx_s >= self.stale_s:
                 reason = "PC link stale"
             elif not self.calibrated:
                 reason = "PICO calibrating (hold upright 1.2s)"
@@ -368,10 +391,11 @@ class Runtime:
         )
 
     def check_pico(self, now):
+        ms = round(self.stale_s * 1000.0)
         if self.mode == TRACK and (not self.pico.fresh(now) or not self.pico.calibrated):
-            self._hold(now, "PC link / PICO timeout (>220 ms)")
+            self._hold(now, f"PC link / PICO timeout (>{ms} ms)")
         elif self.mode == FGP and (not self.fgp.fresh(now) or not self.fgp.calibrated):
-            self._hold(now, "PC link / FGP timeout (>220 ms)")
+            self._hold(now, f"PC link / FGP timeout (>{ms} ms)")
 
     def ramp_steps(self, tick_wake_s: float, finished: float) -> int:
         # Both publications follow inference. Estimate the next one's offset from its tick.
@@ -727,6 +751,9 @@ def run_live(args, alias: str, onnx_path: Path, model_entry: dict):
                 "vel_ema_alpha": args.vel_ema_alpha,
                 "target_ema_alpha": args.target_ema_alpha,
                 "max_ramp_steps": args.max_ramp_steps,
+                "stale_s": args.stale_s,
+                "teleop_limits_path": str(Path(args.config).resolve()),
+                "teleop_limits": args.teleop_limits,
             },
             skip_streams=("state_500hz", "command_500hz"),
         )
@@ -738,6 +765,8 @@ def run_live(args, alias: str, onnx_path: Path, model_entry: dict):
             vel_ema_alpha=args.vel_ema_alpha,
             target_ema_alpha=args.target_ema_alpha,
             max_ramp_steps=args.max_ramp_steps,
+            stale_s=args.stale_s,
+            v52_max_tilt_rad=args.v52_max_tilt_rad,
             recorder=recorder,
             readonly=args.readonly,
             external_hal=True,

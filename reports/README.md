@@ -1,3 +1,5 @@
+2026-12-18 [Q1 板端 Split-B（5 点 PICO + 串口 FGP 衣服 + 便携笔记本热点）黄金基线统一入库](DEPLOY_HANDOFF_Q1_ONBOARD_YQ52_20261218.md)（[模型与实机日志清单](../data/manifests/q1_onboard_yq52_baseline_20261218.json)）。将 Q1 板端 Split-B 部署栈统一迁入 `script/q1_deploy_yq52_onboard/`，Gate 1 自动化锁死默认权重 `yq52_s2_ema` 与纯净 `v5.2` 无锁弯腰前端，`ONBOARD_GATES_1_TO_3_PASS` 通过。
+
 2026-11-27研究：[四项文献简报](research/2026-11-27/README.md)／[检查](README_RESEARCH_CHECK_20261127.md)。新增 Effect-Driven Skills、深度传感失效、DexEngine、WorldReforge；H004 保持，不改变 Q1 训练主线。[发布收据](../data/manifests/research_watch_sync_20261127.json)，服务器镜像待。
 
 2026-11-26研究：[三项文献简报](research/2026-11-26/README.md)／[检查](README_RESEARCH_CHECK_20261126.md)。新增 Sampling at Scale、Exteroceptive Sensor Faults、Exact Collision Gradients；H004 保持，不改变 Q1 训练主线。[发布收据](../data/manifests/research_watch_sync_20261126.json)，服务器镜像待。

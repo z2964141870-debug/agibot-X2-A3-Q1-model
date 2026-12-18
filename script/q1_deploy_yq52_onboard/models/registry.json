@@ -1,0 +1,137 @@
+{
+  "default": "yq52_s2_ema",
+  "models": {
+    "yq52_s1_ema_int8": {
+      "onnx": "yq52_s1_ema_int8.onnx",
+      "meta": "yq52_s1_ema_int8.meta.json",
+      "sha256": "93c5551a424251194f8ec8650fd1a7b9089ab2845231575441aeef9e6e7484aa",
+      "size_mb": 3.66,
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "ema_int8",
+      "summary": "[INT8 fast] Default primary: YQ-52 Stage-1 EMA (norm_clip=8, 0.25s/4s blackout hold12=100%, slip=20.3mm/s) (real_rad_mean=0.0034)"
+    },
+    "yq50_3090_s2_int8": {
+      "onnx": "yq50_3090_s2_int8.onnx",
+      "meta": "yq50_3090_s2_int8.meta.json",
+      "sha256": "5abeeac38e5dc5acc87b6a044b1982a7be8eeb6110fdd4740b4467fe51a9b7cd",
+      "size_mb": 2.97,
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 300,
+      "variant": "ema_int8",
+      "summary": "[INT8 fast] Best PICO-walk Stage-2 PPO: YQ-50 3090 (11.75MB, fastest ORT, pico_w1=1.10x, OptB03=10.6mm) (real_rad_mean=0.0029)"
+    },
+    "yq50_a100_s2_int8": {
+      "onnx": "yq50_a100_s2_int8.onnx",
+      "meta": "yq50_a100_s2_int8.meta.json",
+      "sha256": "0a4c5517389e8e5117e992c65f35b79c7f7b258dbeb135db391f73d443690d21",
+      "size_mb": 2.97,
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 2300,
+      "variant": "raw_int8",
+      "summary": "[INT8 fast] Highest Dev-136 YQ-50 Stage-2 PPO: YQ-50 A100 (11.75MB, Dev=124.892, 100% surv) (real_rad_mean=0.0023)"
+    },
+    "yq51_a100_s1_int8": {
+      "onnx": "yq51_a100_s1_int8.onnx",
+      "meta": "yq51_a100_s1_int8.meta.json",
+      "sha256": "afe517d0670eec7707edf37b7d37d6cffa6dbf5753c86280e75ebf776d28ef0b",
+      "size_mb": 3.66,
+      "schema": "yq51_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "raw_int8",
+      "summary": "[INT8 fast] Sharpest upper-body Stage-1: YQ-51 A100 raw6000 (14.35MB, OptB03=10.68mm, FGP=17.8mm) (real_rad_mean=0.0035)"
+    },
+    "yq52_s1_ema": {
+      "onnx": "yq52_s1_ema.onnx",
+      "meta": "yq52_s1_ema.meta.json",
+      "sha256": "ac01ff0106ab682121aed57d5eb9b277e6b229fd4c7e4e46199aeea7fd3e6724",
+      "size_mb": 14.35,
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "ema",
+      "summary": "Default primary: YQ-52 Stage-1 EMA (norm_clip=8, 0.25s/4s blackout hold12=100%, slip=20.3mm/s)"
+    },
+    "yq50_3090_s2": {
+      "onnx": "yq50_3090_s2.onnx",
+      "meta": "yq50_3090_s2.meta.json",
+      "sha256": "3cc86987f6b10bc3a1aa7416535a84569f901b72973267807ee288f470371a21",
+      "size_mb": 11.75,
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 300,
+      "variant": "ema",
+      "summary": "Best PICO-walk Stage-2 PPO: YQ-50 3090 (11.75MB, fastest ORT, pico_w1=1.10x, OptB03=10.6mm)"
+    },
+    "yq50_a100_s2": {
+      "onnx": "yq50_a100_s2.onnx",
+      "meta": "yq50_a100_s2.meta.json",
+      "sha256": "1523b58cb8b399e712da62ca23acfd31bb0ea3ffb5aabce5d3e4097584324abe",
+      "size_mb": 11.75,
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 2300,
+      "variant": "raw",
+      "summary": "Highest Dev-136 YQ-50 Stage-2 PPO: YQ-50 A100 (11.75MB, Dev=124.892, 100% surv)"
+    },
+    "yq51_a100_s1": {
+      "onnx": "yq51_a100_s1.onnx",
+      "meta": "yq51_a100_s1.meta.json",
+      "sha256": "4643bfb2d0913f77594311c959749ba217c640c7e25ffb8e58f4c679ff8cdd92",
+      "size_mb": 14.35,
+      "schema": "yq51_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "raw",
+      "summary": "Sharpest upper-body Stage-1: YQ-51 A100 raw6000 (14.35MB, OptB03=10.68mm, FGP=17.8mm)"
+    },
+    "yq52_s2_ema": {
+      "onnx": "yq52_s2_ema.onnx",
+      "meta": "yq52_s2_ema.meta.json",
+      "sha256": "0050c8f28704484e8b959f0f555aa3d9cb3c23b0223f20bc18e9a70248924a16",
+      "size_mb": 14.35,
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 2,
+      "iter": 100,
+      "variant": "ema",
+      "summary": "YQ-52 RTX3090 Stage-2 Winner EMA (dev136=124.16, PICO+FGP 0-fall/0-cross, walk=1.32x v5.2, pico_w2=1.60x)"
+    },
+    "yq52_s2_ema_int8": {
+      "onnx": "yq52_s2_ema_int8.onnx",
+      "meta": "yq52_s2_ema_int8.meta.json",
+      "sha256": "67138be0b7d6522195201593aad09a76c34dfc0bc882fb5a4e442d0e853eadf7",
+      "size_mb": 3.66,
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 2,
+      "iter": 100,
+      "variant": "ema_int8",
+      "summary": "[INT8 fast] YQ-52 RTX3090 Stage-2 Winner EMA (dev136=124.16, PICO+FGP 0-fall/0-cross, walk=1.32x v5.2, pico_w2=1.60x)"
+    },
+    "v52_e2e": {
+      "onnx": "v52_e2e.onnx",
+      "meta": "v52_e2e.meta.json",
+      "sha256": "5c9754fca50994d0dcf9cfba39f4559fa335b0a9487e1a93e53a868abb39c345",
+      "size_mb": 10.57,
+      "schema": "v52_morphmimic_motion_e2e_530",
+      "stage": 2,
+      "iter": 481,
+      "variant": "fp32",
+      "summary": "Historical v5.2 MorphMimic-Q1 530D Motion E2E (1.6-25Hz Anti-Resonance Gold Baseline, best_val_481)"
+    },
+    "v52_e2e_int8": {
+      "onnx": "v52_e2e_int8.onnx",
+      "meta": "v52_e2e_int8.meta.json",
+      "sha256": "492b1c2e1d9334fce5ef3322ca49474ac9a3b404a432381a03f5313c429f4611",
+      "size_mb": 2.66,
+      "schema": "v52_morphmimic_motion_e2e_530",
+      "stage": 2,
+      "iter": 481,
+      "variant": "fp32_int8",
+      "summary": "[INT8 fast] Historical v5.2 MorphMimic-Q1 530D Motion E2E (1.6-25Hz Anti-Resonance Gold Baseline, best_val_481)"
+    }
+  }
+}

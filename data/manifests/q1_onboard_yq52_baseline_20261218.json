@@ -1,0 +1,409 @@
+{
+  "manifest_id": "q1_onboard_yq52_baseline_20261218",
+  "date": "2026-12-18",
+  "branch": "Q1",
+  "code_location": "script/q1_deploy_yq52_onboard",
+  "golden_baseline_lock": {
+    "default_model_alias": "yq52_s2_ema",
+    "default_model_sha256": "0050c8f28704484e8b959f0f555aa3d9cb3c23b0223f20bc18e9a70248924a16",
+    "vel_ema_alpha": 0.8,
+    "target_ema_alpha": 0.8,
+    "max_ramp_steps": 10,
+    "pc_frontend": "v52_pure (MorphMimicTeleopPipelineNP + PureNumpyQ1IK + 2-tick PacedPoseEmitter)",
+    "upright_pitch_guard": false,
+    "fgp_auto_debias": false,
+    "fgp_foot_lift_boost": false
+  },
+  "kinematic_assets": {
+    "q1_kin_params.json": "44585eb66aa5f6d96f44a5121d79393325a40a5bac61775ad712a3337b68ad79",
+    "smpl_neutral_rest24.npz": "7b66e2e853420a185340b049b92ca4fecb4fd9c77ea0a87507c0e4f3e7a1a163"
+  },
+  "models": {
+    "yq52_s1_ema_int8": {
+      "onnx": "yq52_s1_ema_int8.onnx",
+      "meta": "yq52_s1_ema_int8.meta.json",
+      "size_bytes": 3656659,
+      "size_mb": 3.66,
+      "sha256": "93c5551a424251194f8ec8650fd1a7b9089ab2845231575441aeef9e6e7484aa",
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "ema_int8",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s1_ema_int8.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s1_ema_int8.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq52_s1_ema_int8.onnx"
+      ]
+    },
+    "yq50_3090_s2_int8": {
+      "onnx": "yq50_3090_s2_int8.onnx",
+      "meta": "yq50_3090_s2_int8.meta.json",
+      "size_bytes": 2974581,
+      "size_mb": 2.97,
+      "sha256": "5abeeac38e5dc5acc87b6a044b1982a7be8eeb6110fdd4740b4467fe51a9b7cd",
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 300,
+      "variant": "ema_int8",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_3090_s2_int8.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_3090_s2_int8.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq50_3090_s2_int8.onnx"
+      ]
+    },
+    "yq50_a100_s2_int8": {
+      "onnx": "yq50_a100_s2_int8.onnx",
+      "meta": "yq50_a100_s2_int8.meta.json",
+      "size_bytes": 2974579,
+      "size_mb": 2.97,
+      "sha256": "0a4c5517389e8e5117e992c65f35b79c7f7b258dbeb135db391f73d443690d21",
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 2300,
+      "variant": "raw_int8",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_a100_s2_int8.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_a100_s2_int8.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq50_a100_s2_int8.onnx"
+      ]
+    },
+    "yq51_a100_s1_int8": {
+      "onnx": "yq51_a100_s1_int8.onnx",
+      "meta": "yq51_a100_s1_int8.meta.json",
+      "size_bytes": 3655055,
+      "size_mb": 3.66,
+      "sha256": "afe517d0670eec7707edf37b7d37d6cffa6dbf5753c86280e75ebf776d28ef0b",
+      "schema": "yq51_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "raw_int8",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq51_a100_s1_int8.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq51_a100_s1_int8.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq51_a100_s1_int8.onnx"
+      ]
+    },
+    "yq52_s1_ema": {
+      "onnx": "yq52_s1_ema.onnx",
+      "meta": "yq52_s1_ema.meta.json",
+      "size_bytes": 14354099,
+      "size_mb": 14.35,
+      "sha256": "ac01ff0106ab682121aed57d5eb9b277e6b229fd4c7e4e46199aeea7fd3e6724",
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "ema",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s1_ema.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s1_ema.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq52_s1_ema.onnx"
+      ]
+    },
+    "yq50_3090_s2": {
+      "onnx": "yq50_3090_s2.onnx",
+      "meta": "yq50_3090_s2.meta.json",
+      "size_bytes": 11753029,
+      "size_mb": 11.75,
+      "sha256": "3cc86987f6b10bc3a1aa7416535a84569f901b72973267807ee288f470371a21",
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 300,
+      "variant": "ema",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_3090_s2.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_3090_s2.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq50_3090_s2.onnx"
+      ]
+    },
+    "yq50_a100_s2": {
+      "onnx": "yq50_a100_s2.onnx",
+      "meta": "yq50_a100_s2.meta.json",
+      "size_bytes": 11753029,
+      "size_mb": 11.75,
+      "sha256": "1523b58cb8b399e712da62ca23acfd31bb0ea3ffb5aabce5d3e4097584324abe",
+      "schema": "yq50_q1_feasible_v7",
+      "stage": 2,
+      "iter": 2300,
+      "variant": "raw",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_a100_s2.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq50_a100_s2.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq50_a100_s2.onnx"
+      ]
+    },
+    "yq51_a100_s1": {
+      "onnx": "yq51_a100_s1.onnx",
+      "meta": "yq51_a100_s1.meta.json",
+      "size_bytes": 14352959,
+      "size_mb": 14.35,
+      "sha256": "4643bfb2d0913f77594311c959749ba217c640c7e25ffb8e58f4c679ff8cdd92",
+      "schema": "yq51_loco_track_xl_v1",
+      "stage": 1,
+      "iter": 6000,
+      "variant": "raw",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq51_a100_s1.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq51_a100_s1.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq51_a100_s1.onnx"
+      ]
+    },
+    "yq52_s2_ema": {
+      "onnx": "yq52_s2_ema.onnx",
+      "meta": "yq52_s2_ema.meta.json",
+      "size_bytes": 14354099,
+      "size_mb": 14.35,
+      "sha256": "0050c8f28704484e8b959f0f555aa3d9cb3c23b0223f20bc18e9a70248924a16",
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 2,
+      "iter": 100,
+      "variant": "ema",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s2_ema.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s2_ema.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq52_s2_ema.onnx"
+      ]
+    },
+    "yq52_s2_ema_int8": {
+      "onnx": "yq52_s2_ema_int8.onnx",
+      "meta": "yq52_s2_ema_int8.meta.json",
+      "size_bytes": 3656659,
+      "size_mb": 3.66,
+      "sha256": "67138be0b7d6522195201593aad09a76c34dfc0bc882fb5a4e442d0e853eadf7",
+      "schema": "yq52_loco_track_xl_v1",
+      "stage": 2,
+      "iter": 100,
+      "variant": "ema_int8",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s2_ema_int8.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/yq52_s2_ema_int8.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/yq52_s2_ema_int8.onnx"
+      ]
+    },
+    "v52_e2e": {
+      "onnx": "v52_e2e.onnx",
+      "meta": "v52_e2e.meta.json",
+      "size_bytes": 10570699,
+      "size_mb": 10.57,
+      "sha256": "5c9754fca50994d0dcf9cfba39f4559fa335b0a9487e1a93e53a868abb39c345",
+      "schema": "v52_morphmimic_motion_e2e_530",
+      "stage": 2,
+      "iter": 481,
+      "variant": "fp32",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/v52_e2e.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/v52_e2e.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/v52_e2e.onnx"
+      ]
+    },
+    "v52_e2e_int8": {
+      "onnx": "v52_e2e_int8.onnx",
+      "meta": "v52_e2e_int8.meta.json",
+      "size_bytes": 2664631,
+      "size_mb": 2.66,
+      "sha256": "492b1c2e1d9334fce5ef3322ca49474ac9a3b404a432381a03f5313c429f4611",
+      "schema": "v52_morphmimic_motion_e2e_530",
+      "stage": 2,
+      "iter": 481,
+      "variant": "fp32_int8",
+      "backup_status": "LOCAL_ONLY",
+      "local_paths": [
+        "yu-3090:/home/yu/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/v52_e2e_int8.onnx",
+        "humanplus-laptop:/home/humanplus/projects/agibot-X2-A3-Q1-model/script/q1_deploy_yq52_onboard/models/v52_e2e_int8.onnx",
+        "q1-onboard:/home/run/q1_deploy_yq52_onboard/models/v52_e2e_int8.onnx"
+      ]
+    }
+  },
+  "real_q1_runs_20261218": [
+    {
+      "run_dir": "real_yq52_onboard_20261218_164810",
+      "model_alias": "yq52_s1_ema_int8",
+      "readonly": false,
+      "vel_ema_alpha": null,
+      "target_ema_alpha": null,
+      "max_ramp_steps": null,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_165742",
+      "model_alias": "yq50_3090_s2_int8",
+      "readonly": false,
+      "vel_ema_alpha": null,
+      "target_ema_alpha": null,
+      "max_ramp_steps": null,
+      "stop_reason": "infeasible_target(right_ankle_pitch_joint)",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_170321",
+      "model_alias": "yq50_a100_s2_int8",
+      "readonly": false,
+      "vel_ema_alpha": null,
+      "target_ema_alpha": null,
+      "max_ramp_steps": null,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_170537",
+      "model_alias": "yq50_3090_s2_int8",
+      "readonly": false,
+      "vel_ema_alpha": null,
+      "target_ema_alpha": null,
+      "max_ramp_steps": null,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_180016",
+      "model_alias": "yq52_s2_ema_int8",
+      "readonly": true,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 6,
+      "stop_reason": "readonly_duration",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_180330",
+      "model_alias": "yq52_s2_ema_int8",
+      "readonly": false,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 6,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_181856",
+      "model_alias": "yq52_s2_ema_int8",
+      "readonly": false,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 6,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_192134",
+      "model_alias": "yq52_s2_ema",
+      "readonly": true,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 10,
+      "stop_reason": null,
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_192159",
+      "model_alias": "yq52_s2_ema",
+      "readonly": true,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 10,
+      "stop_reason": "readonly_duration",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_192429",
+      "model_alias": "yq52_s2_ema",
+      "readonly": false,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 10,
+      "stop_reason": "infeasible_target(right_ankle_pitch_joint)",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_193056",
+      "model_alias": "yq50_a100_s2_int8",
+      "readonly": false,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 1.0,
+      "max_ramp_steps": 6,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_193835",
+      "model_alias": "yq52_s2_ema_int8",
+      "readonly": false,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 6,
+      "stop_reason": "infeasible_target(left_ankle_pitch_joint)",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_200358",
+      "model_alias": "v52_e2e",
+      "readonly": true,
+      "vel_ema_alpha": 1.0,
+      "target_ema_alpha": 1.0,
+      "max_ramp_steps": 10,
+      "stop_reason": "readonly_duration",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_200405",
+      "model_alias": "v52_e2e_int8",
+      "readonly": true,
+      "vel_ema_alpha": 1.0,
+      "target_ema_alpha": 1.0,
+      "max_ramp_steps": 10,
+      "stop_reason": "readonly_duration",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_200553",
+      "model_alias": "v52_e2e",
+      "readonly": false,
+      "vel_ema_alpha": 1.0,
+      "target_ema_alpha": 1.0,
+      "max_ramp_steps": 10,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_202643",
+      "model_alias": "v52_e2e",
+      "readonly": true,
+      "vel_ema_alpha": 1.0,
+      "target_ema_alpha": 1.0,
+      "max_ramp_steps": 10,
+      "stop_reason": "readonly_duration",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_202958",
+      "model_alias": "v52_e2e",
+      "readonly": false,
+      "vel_ema_alpha": 1.0,
+      "target_ema_alpha": 1.0,
+      "max_ramp_steps": 10,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    },
+    {
+      "run_dir": "real_yq52_onboard_20261218_203409",
+      "model_alias": "yq52_s2_ema",
+      "readonly": false,
+      "vel_ema_alpha": 0.8,
+      "target_ema_alpha": 0.8,
+      "max_ramp_steps": 10,
+      "stop_reason": "signal_2",
+      "backup_status": "LOCAL_ONLY"
+    }
+  ]
+}

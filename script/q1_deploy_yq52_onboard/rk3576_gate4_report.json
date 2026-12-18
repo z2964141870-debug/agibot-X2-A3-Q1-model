@@ -1,0 +1,253 @@
+{
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "arm64_cpp_parity": {
+    "fk_p": 1.4720866259310128e-07,
+    "fk_R": 1.9846281251734155e-07,
+    "gap": 1.1920928955078125e-07,
+    "obs": 0.0,
+    "goal": 1.52587890625e-05,
+    "fb": 3.8743019104003906e-07,
+    "u": 2.9802322387695312e-08,
+    "a": 5.960464477539063e-08
+  },
+  "models_loaded": {
+    "yq52_s1_ema_int8": {
+      "size_mb": 3.66,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    },
+    "yq50_3090_s2_int8": {
+      "size_mb": 2.97,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    },
+    "yq50_a100_s2_int8": {
+      "size_mb": 2.97,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    },
+    "yq51_a100_s1_int8": {
+      "size_mb": 3.66,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    },
+    "yq52_s1_ema": {
+      "size_mb": 14.35,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    },
+    "yq50_3090_s2": {
+      "size_mb": 11.75,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    },
+    "yq50_a100_s2": {
+      "size_mb": 11.75,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    },
+    "yq51_a100_s1": {
+      "size_mb": 14.35,
+      "inputs": [
+        "obs_history",
+        "goal610",
+        "feedback166"
+      ]
+    }
+  },
+  "yq52_s1_ema_int8_paced": {
+    "alias": "yq52_s1_ema_int8",
+    "threads": 1,
+    "stand_start": {
+      "total_ms": {
+        "n": 100,
+        "mean_ms": 8.654,
+        "p50_ms": 5.333,
+        "p95_ms": 21.921,
+        "p99_ms": 25.809,
+        "max_ms": 25.809,
+        "over_10ms": 30,
+        "over_15ms": 19,
+        "over_20ms": 6
+      },
+      "ort_ms": {
+        "n": 100,
+        "mean_ms": 1.833,
+        "p50_ms": 1.72,
+        "p95_ms": 2.849,
+        "p99_ms": 3.493,
+        "max_ms": 3.493,
+        "over_10ms": 0,
+        "over_15ms": 0,
+        "over_20ms": 0
+      }
+    },
+    "stand_hold_paced_50hz": {
+      "deadline_misses": 0,
+      "total_ms": {
+        "n": 250,
+        "mean_ms": 5.19,
+        "p50_ms": 4.872,
+        "p95_ms": 7.867,
+        "p99_ms": 8.607,
+        "max_ms": 12.224,
+        "over_10ms": 1,
+        "over_15ms": 0,
+        "over_20ms": 0
+      },
+      "ort_ms": {
+        "n": 250,
+        "mean_ms": 1.848,
+        "p50_ms": 1.7,
+        "p95_ms": 2.777,
+        "p99_ms": 3.581,
+        "max_ms": 4.426,
+        "over_10ms": 0,
+        "over_15ms": 0,
+        "over_20ms": 0
+      },
+      "cpp_fe_ms": {
+        "n": 250,
+        "mean_ms": 3.343,
+        "p50_ms": 3.1,
+        "p95_ms": 5.308,
+        "p99_ms": 6.007,
+        "max_ms": 7.962,
+        "over_10ms": 0,
+        "over_15ms": 0,
+        "over_20ms": 0
+      }
+    }
+  },
+  "yq50_3090_s2_int8_paced": {
+    "alias": "yq50_3090_s2_int8",
+    "threads": 1,
+    "stand_start": {
+      "total_ms": {
+        "n": 100,
+        "mean_ms": 8.504,
+        "p50_ms": 5.574,
+        "p95_ms": 20.371,
+        "p99_ms": 24.953,
+        "max_ms": 24.953,
+        "over_10ms": 30,
+        "over_15ms": 18,
+        "over_20ms": 5
+      },
+      "ort_ms": {
+        "n": 100,
+        "mean_ms": 1.556,
+        "p50_ms": 1.433,
+        "p95_ms": 2.615,
+        "p99_ms": 3.447,
+        "max_ms": 3.447,
+        "over_10ms": 0,
+        "over_15ms": 0,
+        "over_20ms": 0
+      }
+    },
+    "stand_hold_paced_50hz": {
+      "deadline_misses": 0,
+      "total_ms": {
+        "n": 250,
+        "mean_ms": 5.044,
+        "p50_ms": 4.748,
+        "p95_ms": 8.053,
+        "p99_ms": 9.067,
+        "max_ms": 11.413,
+        "over_10ms": 1,
+        "over_15ms": 0,
+        "over_20ms": 0
+      },
+      "ort_ms": {
+        "n": 250,
+        "mean_ms": 1.607,
+        "p50_ms": 1.457,
+        "p95_ms": 2.635,
+        "p99_ms": 3.047,
+        "max_ms": 5.305,
+        "over_10ms": 0,
+        "over_15ms": 0,
+        "over_20ms": 0
+      },
+      "cpp_fe_ms": {
+        "n": 250,
+        "mean_ms": 3.437,
+        "p50_ms": 3.253,
+        "p95_ms": 5.411,
+        "p99_ms": 6.399,
+        "max_ms": 7.786,
+        "over_10ms": 0,
+        "over_15ms": 0,
+        "over_20ms": 0
+      }
+    }
+  },
+  "peak_rss_mb": 63.81,
+  "ethernet_udp_failover": {
+    "rx_frames": 299,
+    "tracker_ticks": 286,
+    "engaged_at_s": 0.48,
+    "failover_after_last_rx_ms": 240.0,
+    "deadline_misses": 0,
+    "total_ms": {
+      "n": 550,
+      "mean_ms": 5.231,
+      "p50_ms": 4.907,
+      "p95_ms": 8.224,
+      "p99_ms": 10.016,
+      "max_ms": 11.049,
+      "over_10ms": 6,
+      "over_15ms": 0,
+      "over_20ms": 0
+    },
+    "ort_ms": {
+      "n": 550,
+      "mean_ms": 1.904,
+      "p50_ms": 1.75,
+      "p95_ms": 3.047,
+      "p99_ms": 3.392,
+      "max_ms": 4.326,
+      "over_10ms": 0,
+      "over_15ms": 0,
+      "over_20ms": 0
+    },
+    "udp_drain_ms": {
+      "n": 550,
+      "mean_ms": 0.394,
+      "p50_ms": 0.426,
+      "p95_ms": 0.938,
+      "p99_ms": 1.215,
+      "max_ms": 3.602,
+      "over_10ms": 0,
+      "over_15ms": 0,
+      "over_20ms": 0
+    }
+  }
+}

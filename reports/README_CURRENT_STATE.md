@@ -1,3 +1,5 @@
+2026-12-20研究：[Q1 摘要](research/2026-12-20/README.md)／[检查](README_RESEARCH_CHECK_2026-12-20.md)。模型内策略梯度及分段世界模型规划仅作背景；训练主线和 H004/H005 保持，huanyu 实时状态未核。
+
 2026-12-19研究：[Q1 摘要](research/2026-12-19/README.md)／[检查](README_RESEARCH_CHECK_2026-12-19.md)。URA、EgoFusion、可微接触仿真仅作研究线索；训练主线及 H004/H005 保持。完整研究见 [main](https://github.com/z2964141870-debug/agibot-X2-A3-Q1-model/blob/df85605959ba5a0869489e847c1807db659d6e4f/reports/research/2026-12-19/README.md)；huanyu 实时状态未核。
 
 2026-12-18 [Q1 板端 Split-B（5 点 PICO + 串口 FGP 衣服 + 便携笔记本热点）黄金基线统一入库](DEPLOY_HANDOFF_Q1_ONBOARD_YQ52_20261218.md)（[模型与实机日志清单](../data/manifests/q1_onboard_yq52_baseline_20261218.json)）。将 Q1 板端 RK3576 500 Hz C++ HAL / 50 Hz ONNX 控制器、上位机纯净 `v5.2` 二连杆脚踝 3D 位置解析 IK 前端（PICO + CH340 串口 FGP 双源 + 2 帧抗拍频微缓冲）与便携笔记本 5 GHz `pico` 自动热点完整迁入 `script/q1_deploy_yq52_onboard/` 作为唯一权威源；在 Gate 1 预检中强制锁死默认权重 `yq52_s2_ema`（`sha256: 0050c8f28704...`，`vel/target_ema=0.80, ramp=10`）与无锁弯腰参数（`upright_pitch_guard=False, fgp_auto_debias=False, fgp_foot_lift_boost=False`，45° 直腿前弯 Q1 骨盆俯仰 `>=15°`），`ONBOARD_GATES_1_TO_3_PASS` 通过。

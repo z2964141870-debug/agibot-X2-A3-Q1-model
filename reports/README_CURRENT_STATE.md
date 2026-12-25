@@ -1,3 +1,5 @@
+2026-12-25研究：[Q1 摘要](research/2026-12-25/README.md)／[检查](README_RESEARCH_CHECK_2026-12-25.md)。MimicNow 与世界模型筛选、接触附近误差相关；训练主线和 H004/H005 保持，huanyu SSH 被拒，实时状态未核。
+
 2026-12-24研究：[Q1 摘要](research/2026-12-24/README.md)／[检查](README_RESEARCH_CHECK_2026-12-24.md)。接触约束、执行停滞与世界模型内 PPO 只作研究线索；训练主线及 H004/H005 保持。huanyu SSH 被拒，实时状态未核。
 
 2026-12-20研究：[Q1 摘要](research/2026-12-20/README.md)／[检查](README_RESEARCH_CHECK_2026-12-20.md)。模型内策略梯度及分段世界模型规划仅作背景；训练主线和 H004/H005 保持，huanyu 实时状态未核。

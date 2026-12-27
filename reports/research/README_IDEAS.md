@@ -637,3 +637,4 @@ SMR相关工作已列NMR、ReActor、Direct Dynamic Retargeting等直接先例�
 
 - SteerWBC（arXiv:2612.40660）：稀疏目标点全身强化学习跟踪；基线后查评测与资产。
 - Motion World Models（arXiv:2612.41448）：联合预测图像、像素运动和深度的视觉操作；仅长期背景。
+- PACEM（arXiv:2612.32191，12 月 27 日下午补查）：评估扩充动作库须与原库等预算继续训练对照；仅摘要，资产未核。

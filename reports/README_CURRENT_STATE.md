@@ -1,3 +1,5 @@
+2026-12-27研究：[Q1 摘要](research/2026-12-27/README.md)／[检查](README_RESEARCH_CHECK_2026-12-27.md)。延后检查稀疏点全身控制与视觉世界模型，训练主线和 H004/H005 保持；huanyu SSH 超时，实时状态未核。
+
 2026-12-25研究：[Q1 摘要](research/2026-12-25/README.md)／[检查](README_RESEARCH_CHECK_2026-12-25.md)。MimicNow 与世界模型筛选、接触附近误差相关；训练主线和 H004/H005 保持，huanyu SSH 被拒，实时状态未核。
 
 2026-12-24研究：[Q1 摘要](research/2026-12-24/README.md)／[检查](README_RESEARCH_CHECK_2026-12-24.md)。接触约束、执行停滞与世界模型内 PPO 只作研究线索；训练主线及 H004/H005 保持。huanyu SSH 被拒，实时状态未核。

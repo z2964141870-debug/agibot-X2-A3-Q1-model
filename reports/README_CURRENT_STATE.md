@@ -1,3 +1,5 @@
+2026-12-29研究：[Q1 摘要](research/2026-12-29/README.md)／[检查](README_RESEARCH_CHECK_2026-12-29.md)。MimicNow 作者仓库首次核实，训练预热与评测条件已静态检查；训练主线及 H004/H005 保持，huanyu SSH 超时，实时状态未核。
+
 2026-12-28研究：[Q1 摘要](research/2026-12-28/README.md)／[检查](README_RESEARCH_CHECK_2026-12-28.md)。补查支撑接触世界模型与控制器感知重定向；训练主线及 H004/H005 保持，huanyu SSH 超时，实时状态未核。
 
 2026-12-27研究：[Q1 摘要](research/2026-12-27/README.md)／[检查](README_RESEARCH_CHECK_2026-12-27.md)。延后检查稀疏点全身控制与视觉世界模型，训练主线和 H004/H005 保持；huanyu SSH 超时，实时状态未核。

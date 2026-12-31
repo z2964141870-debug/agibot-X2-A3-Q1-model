@@ -1,3 +1,5 @@
+2026-12-31研究：[Q1 摘要](research/2026-12-31/README.md)／[检查](README_RESEARCH_CHECK_2026-12-31.md)。物理仿真无模型跟随与飞行参考评测只作背景；训练主线和 H004/H005 保持，huanyu 当前状态未核。
+
 2026-12-30研究：[Q1 摘要](research/2026-12-30/README.md)／[检查](README_RESEARCH_CHECK_2026-12-30.md)。MimicDuo 长轨迹筛查与短窗可微物理，以及手部重定向只作研究线索；训练主线和 H004/H005 保持，huanyu 当前状态未核。
 
 2026-12-29研究：[Q1 摘要](research/2026-12-29/README.md)／[检查](README_RESEARCH_CHECK_2026-12-29.md)。MimicNow 作者仓库首次核实，训练预热与评测条件已静态检查；训练主线及 H004/H005 保持，huanyu SSH 超时，实时状态未核。

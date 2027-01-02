@@ -657,3 +657,5 @@ SMR相关工作已列NMR、ReActor、Direct Dynamic Retargeting等直接先例�
 
 - FlashMimic（arXiv:2612.45543）：物理仿真无模型跟随；注意奖励、硬件及动作库口径差异，基线后对照阅读。
 - Flight-Event Audit（arXiv:2612.46197）：参考起跳与腾空时间会改变评测结果；只作诊断背景，不增加数据门槛。
+
+2027-01-02 [候选](2027-01-02/README.md)：QMimic 先看失败分布，EchoLoco 基线后再评估。H004/H005 保持。

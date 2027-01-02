@@ -1,3 +1,5 @@
+2027-01-02 [研究检查](README_RESEARCH_CHECK_2027-01-02.md)：失败动作分布与执行位移。工程状态未更新。
+
 2026-12-31研究：[Q1 摘要](research/2026-12-31/README.md)／[检查](README_RESEARCH_CHECK_2026-12-31.md)。物理仿真无模型跟随与飞行参考评测只作背景；训练主线和 H004/H005 保持，huanyu 当前状态未核。
 
 2026-12-30研究：[Q1 摘要](research/2026-12-30/README.md)／[检查](README_RESEARCH_CHECK_2026-12-30.md)。MimicDuo 长轨迹筛查与短窗可微物理，以及手部重定向只作研究线索；训练主线和 H004/H005 保持，huanyu 当前状态未核。
